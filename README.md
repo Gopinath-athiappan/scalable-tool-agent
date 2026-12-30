@@ -78,6 +78,8 @@ python -m scripts.evaluate --llm --langsmith # also records all three scores in 
 
 So searching first is about as accurate as showing every tool, with about 95% fewer tokens. The search itself had the right tool in the top 5 for 19 of 20 questions.
 
+All 22 full conversation tests passed with the real LLM, including refused approvals, amounts over the limit and hidden instructions in data ([results/scenarios.md](results/scenarios.md)).
+
 On the 30 questions used for tuning, the LLM's score went from 13 to 29. All numbers are in [results/results.md](results/results.md), and the reasons for each change are in [results/history.md](results/history.md).
 
 ## Known limits
