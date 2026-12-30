@@ -68,9 +68,17 @@ python -m scripts.evaluate --llm --langsmith # also records all three scores in 
 
 ## Results so far
 
-With Gemini embeddings, the right tool was in the top 5 for **28 of 30 questions at 50, 114 and 500 tools**. Adding exact word matches (hybrid search) lowered this to 20 of 30 at 500 tools, so the agent searches by meaning only. 
+20 fresh questions, not used for tuning, with 500 tools:
 
-In the first test of the LLM's own choices at 500 tools, it picked the right tool at once for 13 of 30 questions from the top 5, and 10 of 30 when shown every tool, which used about 20 times the tokens. The cause and the fixes are in [results/history.md](results/history.md). The latest numbers are in [results/results.md](results/results.md).
+| | LLM sees the top 5 | LLM sees all 500 |
+|---|---|---|
+| Right tool chosen | 15/20 | 16/20 |
+| Right inputs | 12/17 | 13/17 |
+| Input tokens per question | 2,019 | 44,872 |
+
+So searching first is about as accurate as showing every tool, with about 95% fewer tokens. The search itself had the right tool in the top 5 for 19 of 20 questions.
+
+On the 30 questions used for tuning, the LLM's score went from 13 to 29. All numbers are in [results/results.md](results/results.md), and the reasons for each change are in [results/history.md](results/history.md).
 
 ## Known limits
 
