@@ -54,7 +54,8 @@ class ToolRetriever:
         found = [s for s in self.services if s in text.lower().split()]
         return found[0] if len(found) == 1 else None
 
-    def search(self, query: str, k: int = config.TOP_K, service: str | None = None, mode: str = "hybrid") -> list[dict]:
+    def search(self, query: str, k: int = config.TOP_K, service: str | None = None, mode: str = config.SEARCH_MODE) -> list[dict]:
+        """By meaning. In our test, adding exact word matches ("hybrid") moved right tools out of the top 5."""
         by_meaning = nearest(self.matrix, self.embedder.query(query))
         if mode == "vector":
             order = list(by_meaning)

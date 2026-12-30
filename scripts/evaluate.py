@@ -23,6 +23,7 @@ from agent.retriever import ToolRetriever                 # noqa: E402
 from agent.tools import BUILT_IN                          # noqa: E402
 
 SIZES = (50, 114, 500)
+LLM_SIZES = (500, 50)
 QUESTIONS = json.loads((config.DATA / "test_questions.json").read_text())
 
 
@@ -167,15 +168,20 @@ def main() -> None:
         found = test_search(retriever)
         for mode in ("vector", "hybrid"):
             lines.append(f"| {size} | {mode} | {n - len(found[mode, config.TOP_K])}/{n} | {n - len(found[mode, config.WIDER_K])}/{n} |")
-        misses = found["hybrid", config.TOP_K]
+        misses = found[config.SEARCH_MODE, config.TOP_K]
+        if args.langsmith and not llm:
+            record_in_langsmith(retriever, size)
+    # The free tier allows few LLM calls a day, so ask only at the two sizes that matter, the largest first.
+    for size in LLM_SIZES if llm else ():
+        load(conn, embedder, size)
+        retriever = ToolRetriever(conn, embedder)
         try:
-            llm_scores = test_llm(retriever, llm) if llm else {}
-        except DailyLimit as error:
-            stopped, llm, llm_scores = f"{error} Finished answers are saved: run the same command again to continue.", None, {}
-        if llm_scores:
-            for label, r in llm_scores.items():
+            for label, r in test_llm(retriever, llm).items():
                 llm_lines.append(f'| {size} | {label} | {r["right_tool"]}/{n} | {r["right_inputs"]}/{with_inputs} | {r["errors"]} | {r["tokens"]} |')
-        if args.langsmith and not stopped:
+        except DailyLimit as error:
+            stopped = f"{error} Finished answers are saved: run the same command again to continue."
+            break
+        if args.langsmith:
             record_in_langsmith(retriever, size, llm)
     if llm_lines:
         lines += ["", "## Did the LLM choose the right tool and inputs?", "",
@@ -183,7 +189,7 @@ def main() -> None:
                   "|---|---|---|---|---|---|", *llm_lines]
     if stopped:
         lines += ["", f"**LLM test not finished.** {stopped}"]
-    lines += ["", f"## Missed at {SIZES[-1]} tools (hybrid, top 5)", "", *([f"- {m}" for m in misses] or ["None"])]
+    lines += ["", f"## Missed at {SIZES[-1]} tools ({config.SEARCH_MODE}, top 5)", "", *([f"- {m}" for m in misses] or ["None"])]
     text = "\n".join(lines) + "\n"
     (config.ROOT / "results" / "results.md").write_text(text)
     print(text)

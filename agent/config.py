@@ -28,6 +28,7 @@ DB_PATH = Path(os.getenv("AGENT_DB", DATA / "agent.db"))
 CACHE_PATH = DATA / "cache.db"   # saved embeddings and evaluation answers
 DIMENSIONS = 768          # vector size, for both the stored text and the questions
 
+SEARCH_MODE = "vector"    # "vector" = by meaning; "hybrid" adds exact words. See results/results.md
 TOP_K = 5                 # tools shown to the LLM after the first search
 WIDER_K = 15              # tools returned when the LLM searches again
 MAX_SEARCHES = 3          # extra searches allowed per request
