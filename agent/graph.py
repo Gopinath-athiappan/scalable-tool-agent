@@ -58,7 +58,9 @@ def build_graph(conn, llm, retriever, runner, checkpointer):
             return {"call": None, "messages": [answer_call(call, result)], "results": state["results"] + [
                 {"tool": "search_tools", "result": result}]}
         found = [t["name"] for t in retriever.search(str(call["args"].get("query", "")), config.WIDER_K)]
-        return {"active_tools": found, "searches": state["searches"] + 1, "call": None,
+        # Add to the earlier tools, do not replace them: a later step may still need one.
+        earlier = [n for n in state["active_tools"] if n not in found]
+        return {"active_tools": found + earlier[:config.WIDER_K], "searches": state["searches"] + 1, "call": None,
                 "messages": [answer_call(call, {"ok": True, "found": found})]}
 
     def choose_tool(state: State):

@@ -1,6 +1,7 @@
 {
   "invoices.create": {
     "name": "create_invoice",
+    "description": "Create a new draft invoice for a customer, for a given amount. This is the first step when the user wants to bill someone or send them a new invoice. The draft is then sent with send_invoice.",
     "input_schema": {
       "type": "object",
       "properties": {
@@ -14,9 +15,12 @@
     }
   },
   "invoices.send": {
+    "description": "Send an existing draft invoice to the customer, by invoice ID. For a new invoice, use create_invoice first.",
     "input_schema": {
       "type": "object",
-      "properties": {"invoice_id": {"type": "string", "description": "ID returned by create_invoice or an invoice search", "must_come_from": "chat"}},
+      "properties": {
+        "invoice_id": {"type": "string", "description": "ID returned by create_invoice or an invoice search", "must_come_from": "chat"}
+      },
       "required": ["invoice_id"]
     }
   },

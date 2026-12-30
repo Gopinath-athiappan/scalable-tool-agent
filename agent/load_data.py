@@ -4,6 +4,7 @@
     python -m agent.load_data --tools 500  # add synthetic tools from other services
 """
 import argparse
+import hashlib
 import json
 
 from . import config, db
@@ -47,15 +48,23 @@ def load(conn, embedder, count: int | None = None) -> int:
                          [(a, b, v.tobytes()) for (a, b), v in zip(articles, article_vectors)])
         conn.executemany("INSERT INTO prompts VALUES (:step, :version, :active, :text)",
                          json.loads((config.DATA / "prompts.json").read_text()))
-        conn.execute("INSERT OR REPLACE INTO settings VALUES ('embedder', ?)", (embedder.name,))
+        conn.execute("INSERT OR REPLACE INTO settings VALUES ('data_version', ?)", (data_version(embedder),))
     return len(tools)
 
 
+def data_version(embedder) -> str:
+    """Changes when the embedding model, a tool, a guide or a prompt changes."""
+    files = [config.DATA / f for f in ("tools_paypal.json", "tools_synthetic.json", "prompts.json")]
+    files += sorted((config.DATA / "articles").glob("*.md"))
+    return f"{embedder.name}|" + hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()
+
+
 def ensure_loaded(conn, embedder) -> None:
-    """Load on first run, and again if the embedding model changed: vectors from two models cannot be mixed."""
-    row = conn.execute("SELECT value FROM settings WHERE key = 'embedder'").fetchone()
-    if row is None or row["value"] != embedder.name:
-        load(conn, embedder)
+    """Load on first run, and again after any change. Vectors from two embedding models cannot be mixed."""
+    row = conn.execute("SELECT value FROM settings WHERE key = 'data_version'").fetchone()
+    if row is None or row["value"] != data_version(embedder):
+        count = conn.execute("SELECT count(*) FROM api_store").fetchone()[0]
+        load(conn, embedder, count or None)      # keep the number of tools that was loaded before
 
 
 if __name__ == "__main__":

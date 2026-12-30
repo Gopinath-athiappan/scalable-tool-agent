@@ -34,7 +34,7 @@
   "name": "create_invoice",
   "service": "paypal",
   "category": "Invoices",
-  "description": "Creates a draft invoice. To move the invoice from a draft to payable state, you must send the invoice . In the JSON request body, include invoice details including merchant information. The invoice object must include an items array.",
+  "description": "Create a new draft invoice for a customer, for a given amount. This is the first step when the user wants to bill someone or send them a new invoice. The draft is then sent with send_invoice.",
   "method": "POST",
   "path": "/v2/invoicing/invoices",
   "input_schema": {
@@ -77,7 +77,7 @@
   "name": "send_invoice",
   "service": "paypal",
   "category": "Invoices",
-  "description": "Sends or schedules an invoice, by ID, to be sent to a customer. The action depends on the invoice issue date: If the invoice issue date is current or in the past, sends the invoice immediately. If the invoice issue date is in the future, schedules the invoice to be sent on that date.",
+  "description": "Send an existing draft invoice to the customer, by invoice ID. For a new invoice, use create_invoice first.",
   "method": "POST",
   "path": "/v2/invoicing/invoices/{invoice_id}/send",
   "input_schema": {

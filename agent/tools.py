@@ -11,7 +11,7 @@ from .retriever import search_articles
 # Built-in tools. The LLM can always see these; service APIs appear only when a search finds them.
 BUILT_IN = {t["name"]: t for t in [
     {"name": "search_tools", "needs_approval": False,
-     "description": "Search the tool catalogue again when none of the current tools fits the task.",
+     "description": "Search the tool catalogue again. Use only when no current tool can do the next step.",
      "input_schema": {"type": "object", "required": ["query"], "properties": {
          "query": {"type": "string", "description": "What the tool should do, such as 'list customer disputes'"}}}},
     {"name": "search_articles", "needs_approval": False,

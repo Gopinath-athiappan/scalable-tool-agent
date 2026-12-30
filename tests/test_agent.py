@@ -1,5 +1,6 @@
 """Run with: python -m pytest. No keys or network needed."""
 import json
+import shutil
 
 import pytest
 from langchain_core.messages import AIMessage
@@ -10,6 +11,7 @@ from agent.db import load_prompt
 from agent.embeddings import GeminiEmbedder, OfflineEmbedder
 from agent.guardrails import build_model, check_inputs, is_yes
 from agent.load_data import load, read_tools
+from agent.llm import for_llm
 from agent.offline_llm import OfflineLLM, call
 from agent.retriever import ToolRetriever
 from agent import limits
@@ -163,6 +165,28 @@ def test_agent_stops_if_the_llm_loops(make_agent):
     assert "too many steps" in agent.send("loop")["text"]
 
 
+def test_search_again_keeps_the_earlier_tools(make_agent):
+    agent = make_agent(ScriptedLLM(
+        call("search_tools", query="list transactions"),
+        call("create_invoice", amount=50, currency="USD", send_now=True)))
+    assert agent.send("Send an invoice for $50")["kind"] == "question"
+
+
+def test_llm_may_call_a_tool_before_the_user_gave_everything():
+    tool = next(t for t in read_tools() if t["name"] == "create_invoice")
+    assert for_llm(tool)["function"]["parameters"]["required"] == ["amount", "currency"]
+    assert check_inputs(tool, {"amount": 50, "currency": "USD"})[1] == ["recipient_email"]
+
+
+def test_changed_prompts_are_loaded_on_the_next_start(make_agent, monkeypatch, tmp_path):
+    shutil.copytree(config.DATA, tmp_path / "data", ignore=shutil.ignore_patterns("*.db*"))
+    monkeypatch.setattr(config, "DATA", tmp_path / "data")
+    make_agent()
+    file = tmp_path / "data" / "prompts.json"
+    file.write_text(file.read_text().replace("friendly question", "polite question"))
+    assert "polite question" in load_prompt(make_agent().conn, "ask_user")
+
+
 def test_search_again_has_a_limit(make_agent):
     agent = make_agent(ScriptedLLM(*[call("search_tools", query="x") for _ in range(4)]))
     assert "Search limit" in agent.send("something odd")["text"]
@@ -294,7 +318,6 @@ def test_evaluation_scores_tool_and_inputs(make_agent):
 def test_gemini_accepts_the_tool_format():
     """Builds the request without sending it."""
     from langchain_google_genai import ChatGoogleGenerativeAI
-    from agent.llm import for_llm
     from agent.tools import BUILT_IN
     tools = [for_llm(t) for t in [*read_tools(500), *BUILT_IN.values()]]
     model = ChatGoogleGenerativeAI(model="gemini-test", google_api_key="dummy").bind_tools(tools)
