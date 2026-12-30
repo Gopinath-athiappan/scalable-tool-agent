@@ -24,7 +24,12 @@ def main() -> None:
     parser.add_argument("--chat", default="main", help="chat name; use the same name to continue a chat")
     parser.add_argument("--quiet", action="store_true", help="hide the steps")
     args = parser.parse_args()
-    agent = Agent()
+    if config.GEMINI_API_KEY:
+        print("Preparing. The first run with a new key can take 1 to 2 minutes.")
+    try:
+        agent = Agent()
+    except Exception as error:
+        raise SystemExit(f"Could not start: {type(error).__name__}: {str(error)[:400]}")
     print(f"{len(agent.retriever.tools)} tools | LLM: {config.GEMINI_MODEL if config.GEMINI_API_KEY else 'offline rules'}"
           f" | LangSmith: {'on' if config.LANGSMITH_ON else 'off'} | PayPal: mock data")
     print("Type a request, or 'exit' to stop.\n")

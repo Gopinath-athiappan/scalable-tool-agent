@@ -25,6 +25,7 @@ LANGSMITH_ON = bool(_real("LANGSMITH_API_KEY")) and os.getenv("LANGSMITH_TRACING
 os.environ["LANGSMITH_TRACING"] = "true" if LANGSMITH_ON else "false"
 
 DB_PATH = Path(os.getenv("AGENT_DB", DATA / "agent.db"))
+CACHE_PATH = DATA / "cache.db"   # saved embeddings and evaluation answers
 DIMENSIONS = 768          # vector size, for both the stored text and the questions
 
 TOP_K = 5                 # tools shown to the LLM after the first search

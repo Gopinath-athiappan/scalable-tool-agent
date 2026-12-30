@@ -35,6 +35,8 @@ To run it in the browser, choose **Code > Codespaces** on GitHub.
 
 Use only test data on a free plan. Never commit `.env`.
 
+The free Gemini plan allows about 100 embeddings a minute, so the first start takes 1 to 2 minutes. Results are saved in `data/cache.db` and reused.
+
 ## How it works
 
 ```

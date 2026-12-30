@@ -2,6 +2,7 @@
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, trim_messages
 
 from . import config
+from .limits import with_wait
 
 
 def for_llm(tool: dict) -> dict:
@@ -21,15 +22,16 @@ class GeminiLLM:
     def __init__(self):
         from langchain_google_genai import ChatGoogleGenerativeAI
         self.model = ChatGoogleGenerativeAI(
-            model=config.GEMINI_MODEL, google_api_key=config.GEMINI_API_KEY, max_retries=3)
+            model=config.GEMINI_MODEL, google_api_key=config.GEMINI_API_KEY, max_retries=1)
 
     def choose(self, prompt: str, messages: list, tools: list[dict]) -> AIMessage:
         # Long chats: send only the most recent messages, starting at a user message.
         recent = trim_messages(messages, max_tokens=40, token_counter=len, strategy="last", start_on="human")
-        return self.model.bind_tools([for_llm(t) for t in tools]).invoke([SystemMessage(prompt), *(recent or messages)])
+        model = self.model.bind_tools([for_llm(t) for t in tools])
+        return with_wait(lambda: model.invoke([SystemMessage(prompt), *(recent or messages)]))
 
     def write(self, prompt: str, facts: str, kind: str) -> str:
-        return self.model.invoke([SystemMessage(prompt), HumanMessage(facts)]).text
+        return with_wait(lambda: self.model.invoke([SystemMessage(prompt), HumanMessage(facts)])).text
 
 
 def make_llm():

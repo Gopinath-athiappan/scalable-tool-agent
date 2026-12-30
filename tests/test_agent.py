@@ -7,11 +7,12 @@ from langchain_core.messages import AIMessage
 from agent import config
 from agent.app import Agent
 from agent.db import load_prompt
-from agent.embeddings import OfflineEmbedder
+from agent.embeddings import GeminiEmbedder, OfflineEmbedder
 from agent.guardrails import build_model, check_inputs, is_yes
 from agent.load_data import load, read_tools
 from agent.offline_llm import OfflineLLM, call
 from agent.retriever import ToolRetriever
+from agent import limits
 from scripts import evaluate
 
 
@@ -214,6 +215,53 @@ def test_500_tools_load_and_every_schema_is_valid(make_agent):
     assert retriever.search("create invoice in accounting")[0]["name"] == "accounting_create_invoice"
     for tool in retriever.tools:
         build_model(tool["input_schema"])
+
+
+TOO_FAST = "429 RESOURCE_EXHAUSTED EmbedContentRequestsPerMinute Please retry in 28.2s."
+
+
+class LimitedGemini:
+    """Imitates the free tier: at most 100 texts a minute."""
+
+    def __init__(self):
+        self.models, self.this_minute, self.total = self, 0, 0
+
+    def embed_content(self, model, contents, config):
+        if self.this_minute + len(contents) > 100:
+            raise RuntimeError(TOO_FAST)
+        self.this_minute += len(contents)
+        self.total += len(contents)
+        vector = type("V", (), {"values": [1.0] * config.output_dimensionality})
+        return type("R", (), {"embeddings": [vector] * len(contents)})
+
+
+def test_embedding_waits_for_the_free_limit_and_saves_results(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CACHE_PATH", tmp_path / "cache.db")
+    monkeypatch.setattr(config, "GEMINI_API_KEY", "test")
+    embedder, gemini, waits = GeminiEmbedder(), LimitedGemini(), []
+    embedder.client = gemini
+    monkeypatch.setattr(limits.time, "sleep", lambda s: (waits.append(s), setattr(gemini, "this_minute", 0)))
+    items = [("tool", str(n)) for n in range(230)]
+    assert embedder.documents(items).shape == (230, config.DIMENSIONS)
+    assert len(waits) == 2 and waits[0] > 28
+    embedder.documents(items)
+    assert gemini.total == 230                       # the second time nothing is sent
+
+
+def test_daily_limit_stops_at_once(monkeypatch):
+    monkeypatch.setattr(limits.time, "sleep", lambda s: pytest.fail("should not wait"))
+
+    def used_up():
+        raise RuntimeError("429 RESOURCE_EXHAUSTED GenerateRequestsPerDayPerProjectPerModel-FreeTier. Please retry in 5s")
+    with pytest.raises(limits.DailyLimit):
+        limits.with_wait(used_up)
+
+
+def test_other_errors_are_not_retried():
+    calls = []
+    with pytest.raises(ValueError):
+        limits.with_wait(lambda: calls.append(1) or int("x"))
+    assert len(calls) == 1
 
 
 def test_input_scoring():

@@ -5,6 +5,7 @@ import re
 import numpy as np
 
 from . import config
+from .limits import Cache, with_wait
 
 STOP = set("a an and any are as at be by can did do does for from give has have how i in is it its me my of on or "
            "our please show that the their there this to was we what when which who will with you your".split())
@@ -50,18 +51,27 @@ class GeminiEmbedder:
         from google import genai
         self.client = genai.Client(api_key=config.GEMINI_API_KEY)
         self.name = f"{config.GEMINI_EMBEDDING_MODEL}-{config.DIMENSIONS}"
+        self.cache = Cache("vectors")
 
     def _embed(self, texts: list[str]) -> np.ndarray:
+        """Each text is sent once and saved, because the free tier limits texts per minute and per day."""
+        found = {t: self.cache.get(f"{self.name}|{t}") for t in texts}
+        new = [t for t, v in found.items() if v is None]
+        for i in range(0, len(new), 50):
+            batch = new[i:i + 50]
+            for text, vector in zip(batch, with_wait(lambda: self._send(batch))):
+                found[text] = vector.tobytes()
+                self.cache.put(f"{self.name}|{text}", found[text])
+        return np.stack([np.frombuffer(found[t], dtype=np.float32) for t in texts])
+
+    def _send(self, texts: list[str]) -> np.ndarray:
         from google.genai import types
-        vectors = []
-        for i in range(0, len(texts), 50):
-            # One Content object per text gives one vector per text.
-            contents = [types.Content(parts=[types.Part(text=t)]) for t in texts[i:i + 50]]
-            result = self.client.models.embed_content(
-                model=config.GEMINI_EMBEDDING_MODEL, contents=contents,
-                config=types.EmbedContentConfig(output_dimensionality=config.DIMENSIONS))
-            vectors += [e.values for e in result.embeddings]
-        out = np.array(vectors, dtype=np.float32)
+        # One Content object per text gives one vector per text.
+        contents = [types.Content(parts=[types.Part(text=t)]) for t in texts]
+        result = self.client.models.embed_content(
+            model=config.GEMINI_EMBEDDING_MODEL, contents=contents,
+            config=types.EmbedContentConfig(output_dimensionality=config.DIMENSIONS))
+        out = np.array([e.values for e in result.embeddings], dtype=np.float32)
         if len(out) != len(texts):
             raise RuntimeError(f"Expected {len(texts)} vectors, got {len(out)}")
         return out / np.linalg.norm(out, axis=1, keepdims=True)
