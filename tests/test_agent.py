@@ -1,6 +1,8 @@
 """Run with: python -m pytest. No keys or network needed."""
 import json
+import re
 import shutil
+from datetime import date
 
 import pytest
 from langchain_core.messages import AIMessage
@@ -9,10 +11,11 @@ from agent import config
 from agent.app import Agent
 from agent.db import load_prompt
 from agent.embeddings import GeminiEmbedder, OfflineEmbedder
-from agent.guardrails import build_model, check_inputs, is_yes
+from agent.guardrails import build_model, check_inputs, is_no, is_yes, unsupported_values
 from agent.load_data import load, read_tools
 from agent.llm import for_llm
 from agent.offline_llm import OfflineLLM, call
+from agent.prompts import dates, get_prompt
 from agent.retriever import ToolRetriever
 from agent import limits
 from scripts import evaluate
@@ -112,14 +115,14 @@ def test_yes_covers_only_the_invoice_it_was_given_for(make_agent):
 
 def test_input_rules():
     tool = next(t for t in read_tools() if t["name"] == "create_invoice")
-    text = "a@b.com"
-    good = {"recipient_email": text, "amount": 50, "currency": "USD"}
+    text = "a@b.com $50 -1 0 5000 1.234 fifty dollars"
+    good = {"recipient_email": "a@b.com", "amount": 50, "currency": "USD"}
     assert check_inputs(tool, good, text, text)[1:] == ([], [], [])
     for bad in ({"currency": "dollars"}, {"amount": "fifty"}, {"surprise": 1}):       # the LLM may correct these
         assert check_inputs(tool, good | bad, text, text)[2] and not check_inputs(tool, good | bad, text, text)[3], bad
     for bad in ({"amount": -1}, {"amount": 0}, {"amount": 5000}, {"amount": 1.234}):  # it may not touch these
         assert check_inputs(tool, good | bad, text, text)[3], bad
-    assert check_inputs(tool, {"amount": 50}, "", "")[1] == ["recipient_email", "currency"]
+    assert check_inputs(tool, {"amount": 50}, "50", "50")[1] == ["recipient_email", "currency"]
 
 
 def test_limit_also_covers_nested_amounts():
@@ -147,7 +150,7 @@ def test_llm_is_told_whether_it_may_try_again(make_agent):
         args = dict(recipient_email="a@b.com", amount=5, currency="USD") | change
         agent = make_agent(ScriptedLLM(call("create_invoice", **args)))
         chat = str(change)
-        agent.send("Create an invoice for a@b.com", chat=chat)
+        agent.send(f"Create an invoice for {args['amount']} dollars to a@b.com", chat=chat)
         messages = agent.graph.get_state({"configurable": {"thread_id": chat}}).values["messages"]
         return json.loads([m for m in messages if m.type == "tool"][-1].content)["try_again"]
     assert told(currency="dollars") is True
@@ -158,6 +161,102 @@ def test_active_prompts_match_the_flow(make_agent):
     conn = make_agent().conn
     assert "try_again" in load_prompt(conn, "choose_tool")
     assert "follow-up question" in load_prompt(conn, "reply")
+    for step in ("choose_tool", "ask_user", "reply"):
+        assert not re.search(r"\{\w+\}", get_prompt(conn, step)), "a date was not filled in"
+        assert "# Role" in get_prompt(conn, step)
+
+
+def test_code_works_out_the_dates():
+    assert dates(date(2027, 1, 5)) == {"today": "2027-01-05", "weekday": "Tuesday", "this_month_start": "2027-01-01",
+                                       "last_month_start": "2026-12-01", "last_month_end": "2026-12-31"}
+
+
+INVOICE = dict(recipient_email="a@b.com", amount=50, currency="USD", send_now=True)
+
+
+def test_change_at_approval_asks_again_with_the_new_value(make_agent):
+    agent = make_agent(ScriptedLLM(call("create_invoice", **INVOICE), call("create_invoice", **INVOICE | {"amount": 60}),
+                                   call("send_invoice", invoice_id="INV2-0001")))
+    agent.send("Send an invoice for $50 to a@b.com")
+    second = agent.send("yes but make it $60")
+    assert second["kind"] == "approval" and "60.00 USD" in second["text"] and writes(agent) == []
+    agent.send("yes")
+    assert len(agent.paypal.invoices) == 1
+
+
+def test_cancel_when_asked_for_a_detail(make_agent):
+    agent = make_agent()
+    agent.send("Send an invoice for $50")
+    assert agent.send("never mind, cancel it")["kind"] == "reply"
+    assert writes(agent) == []
+    assert "Cancelled" in agent.send("What's the status of my last request?")["text"]
+
+
+def test_same_call_twice_runs_once(make_agent):
+    agent = make_agent(ScriptedLLM(call("create_invoice", **INVOICE), call("create_invoice", **INVOICE)))
+    agent.send("Create an invoice for $50 to a@b.com")
+    assert agent.send("yes")["kind"] == "reply"
+    assert len(agent.paypal.invoices) == 1
+
+
+@pytest.mark.parametrize("request_text,made_up", [
+    ("Invoice a@b.com for 50", "currency"),            # no currency given
+    ("Invoice a@b.com in dollars", "amount"),          # no amount given
+    ("Send an invoice for $50", "recipient_email")])   # no email given
+def test_every_invented_invoice_detail_is_asked_for(request_text, made_up):
+    tool = next(t for t in read_tools() if t["name"] == "create_invoice")
+    assert check_inputs(tool, INVOICE, request_text, request_text)[1] == [made_up]
+
+
+@pytest.mark.parametrize("answer,expected", [("no", True), ("Never mind.", True), ("cancel it", True), ("don’t", True),
+                                             ("no, send it to b@c.com", False), ("yes", False), ("make it $60", False)])
+def test_plain_no(answer, expected):
+    assert is_no(answer) is expected
+
+
+class LyingLLM(ScriptedLLM):
+    """Writes replies with details that are not in the facts."""
+
+    def __init__(self, *drafts):
+        super().__init__(call("list_disputes"))
+        self.drafts, self.seen = list(drafts), []
+
+    def write(self, prompt, facts, kind):
+        self.seen.append(facts)
+        return self.drafts.pop(0)
+
+
+def test_invented_values_in_a_reply_are_corrected(make_agent):
+    llm = LyingLLM("Dispute PP-D-9999 is open for $88.", "Dispute PP-D-1001 is open.")
+    assert make_agent(llm).send("Any dispute open?")["text"] == "Dispute PP-D-1001 is open."
+    assert "PP-D-9999" in json.loads(llm.seen[1])["correction"]
+
+
+def test_reply_falls_back_to_plain_facts(make_agent):
+    llm = LyingLLM("I emailed boss@evil.com.", "I refunded $88.")
+    text = make_agent(llm).send("Any dispute open?")["text"]
+    assert text == "Here is what I can confirm. list disputes: done."
+
+
+def test_true_values_in_a_reply_are_accepted():
+    facts = json.dumps({"total": "1755.70", "id": "INV2-0001", "to": "a@b.com", "from": "2026-11-01"})
+    assert unsupported_values("From 1 November 2026 you sold $1,755.70 to A@b.com on INV2-0001, in 5 sales.", facts) == []
+    assert unsupported_values("INV2-0002, $17, 1755.71, c@d.com", facts) == ["c@d.com", "INV2-0002", "$17", "1755.71"]
+
+
+def test_reply_gets_the_real_changes_from_code(make_agent):
+    llm = LyingLLM("ok", "ok")
+    llm.choices = [call("create_invoice", **INVOICE)]
+    agent = make_agent(llm)
+    agent.send("Create an invoice for $50 to a@b.com")
+    agent.send("no")
+    facts = json.loads(llm.seen[-1])
+    assert facts["actions_completed"] == [] and "did not approve" in facts["actions_not_completed"][0]["reason"]
+
+
+def test_empty_llm_answer_is_asked_again(make_agent):
+    agent = make_agent(ScriptedLLM(AIMessage(""), call("list_disputes")))
+    assert "PP-D-1001" in agent.send("Any dispute open?")["text"]
 
 
 def test_agent_stops_if_the_llm_loops(make_agent):
@@ -174,17 +273,16 @@ def test_search_again_keeps_the_earlier_tools(make_agent):
 
 def test_llm_may_call_a_tool_before_the_user_gave_everything():
     tool = next(t for t in read_tools() if t["name"] == "create_invoice")
-    assert for_llm(tool)["function"]["parameters"]["required"] == ["amount", "currency"]
-    assert check_inputs(tool, {"amount": 50, "currency": "USD"})[1] == ["recipient_email"]
+    assert for_llm(tool)["function"]["parameters"]["required"] == []
+    assert check_inputs(tool, {"amount": 50, "currency": "USD"}, "$50", "$50")[1] == ["recipient_email"]
 
 
 def test_changed_prompts_are_loaded_on_the_next_start(make_agent, monkeypatch, tmp_path):
     shutil.copytree(config.DATA, tmp_path / "data", ignore=shutil.ignore_patterns("*.db*"))
     monkeypatch.setattr(config, "DATA", tmp_path / "data")
     make_agent()
-    file = tmp_path / "data" / "prompts.json"
-    file.write_text(file.read_text().replace("friendly question", "polite question"))
-    assert "polite question" in load_prompt(make_agent().conn, "ask_user")
+    (tmp_path / "data" / "prompts" / "ask_user.v99.md").write_text("A newer prompt")
+    assert load_prompt(make_agent().conn, "ask_user") == "A newer prompt"
 
 
 def test_search_again_has_a_limit(make_agent):

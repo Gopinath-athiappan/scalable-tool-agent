@@ -33,6 +33,15 @@ def read_articles() -> list[tuple[str, str]]:
     return passages
 
 
+def read_prompts() -> list[tuple[str, int, int, str]]:
+    """Files are named step.vN.md. The highest version of each step is the active one."""
+    found = {}
+    for file in (config.DATA / "prompts").glob("*.md"):
+        step, version = file.stem.rsplit(".v", 1)
+        found.setdefault(step, {})[int(version)] = file.read_text(encoding="utf-8").strip()
+    return [(step, v, int(v == max(versions)), text) for step, versions in found.items() for v, text in versions.items()]
+
+
 def load(conn, embedder, count: int | None = None) -> int:
     tools, articles = read_tools(count), read_articles()
     tool_vectors = embedder.documents([tool_text(t) for t in tools])
@@ -46,17 +55,16 @@ def load(conn, embedder, count: int | None = None) -> int:
             for t, v in zip(tools, tool_vectors)])
         conn.executemany("INSERT INTO article_store (title, text, vector) VALUES (?,?,?)",
                          [(a, b, v.tobytes()) for (a, b), v in zip(articles, article_vectors)])
-        conn.executemany("INSERT INTO prompts VALUES (:step, :version, :active, :text)",
-                         json.loads((config.DATA / "prompts.json").read_text()))
+        conn.executemany("INSERT INTO prompts VALUES (?,?,?,?)", read_prompts())
         conn.execute("INSERT OR REPLACE INTO settings VALUES ('data_version', ?)", (data_version(embedder),))
     return len(tools)
 
 
 def data_version(embedder) -> str:
     """Changes when the embedding model, a tool, a guide or a prompt changes."""
-    files = [config.DATA / f for f in ("tools_paypal.json", "tools_synthetic.json", "prompts.json")]
-    files += sorted((config.DATA / "articles").glob("*.md"))
-    return f"{embedder.name}|" + hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()
+    files = [config.DATA / f for f in ("tools_paypal.json", "tools_synthetic.json")]
+    files += sorted((config.DATA / "articles").glob("*.md")) + sorted((config.DATA / "prompts").glob("*.md"))
+    return f"{embedder.name}|" + hashlib.sha256(b"".join(f.name.encode() + f.read_bytes() for f in files)).hexdigest()
 
 
 def ensure_loaded(conn, embedder) -> None:

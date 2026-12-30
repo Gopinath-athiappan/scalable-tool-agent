@@ -6,10 +6,10 @@
       "type": "object",
       "properties": {
         "recipient_email": {"type": "string", "description": "Customer's email address. Never guess it.", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "must_come_from": "user"},
-        "amount": {"type": "number", "description": "Invoice total", "exclusiveMinimum": 0},
-        "currency": {"type": "string", "description": "3-letter currency code, such as USD for $", "pattern": "^[A-Z]{3}$"},
+        "amount": {"type": "number", "description": "Invoice total, exactly as the user gave it", "exclusiveMinimum": 0, "must_come_from": "user"},
+        "currency": {"type": "string", "description": "3-letter code of the currency the user gave, such as USD for $", "pattern": "^[A-Z]{3}$", "must_come_from": "user"},
         "note": {"type": "string", "description": "Optional note to the customer"},
-        "send_now": {"type": "boolean", "description": "True if the user also asked to send the invoice"}
+        "send_now": {"type": "boolean", "description": "True only if the user asked to send the invoice, not just to create or draft it"}
       },
       "required": ["recipient_email", "amount", "currency"]
     }

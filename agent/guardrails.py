@@ -41,6 +41,36 @@ def money_in(value, key: str = "") -> list[float]:
     return []
 
 
+CURRENCY_SIGNS = {"USD": r"\$|\busd\b|\bdollars?\b", "INR": r"₹|\binr\b|\brupees?\b|\brs\b",
+                  "EUR": r"€|\beur\b|\beuros?\b", "GBP": r"£|\bgbp\b|\bpounds?\b"}
+
+
+def numbers_in(text: str) -> set[float]:
+    return {float(n.replace(",", "")) for n in re.findall(r"\d+(?:,\d+)*(?:\.\d+)?", text)}
+
+
+def was_given(name: str, value, text: str) -> bool:
+    """Is this value really in the chat, or did the LLM make it up?"""
+    if isinstance(value, (int, float)):
+        return abs(value) in numbers_in(text)
+    if name == "currency" and value in CURRENCY_SIGNS:
+        return bool(re.search(CURRENCY_SIGNS[value], text, re.I))
+    return str(value).lower() in text.lower()
+
+
+def unsupported_values(text: str, facts: str) -> list[str]:
+    """Emails, IDs and numbers in a message to the user that are not in the facts it was written from."""
+    known, low = numbers_in(facts), facts.lower()
+    bad = [e for e in re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]*\w", text) if e.lower() not in low]
+    bad += [i for i in re.findall(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\b", text) if re.search(r"\d", i) and i.lower() not in low]
+    for sign, number in re.findall(r"([$₹€£]?)\s?(\d+(?:,\d+)*(?:\.\d+)?)", text):
+        value = float(number.replace(",", ""))
+        # Small whole numbers are often just wording, as in "3 days" or a numbered list.
+        if value not in known and (sign or "." in number or value > 20):
+            bad.append(sign + number)
+    return bad
+
+
 def check_inputs(tool: dict, args: dict, user_text: str = "", seen_text: str = "") -> tuple[dict, list[str], list[str], list[str]]:
     """Return (clean inputs, missing inputs, mistakes, blocked).
 
@@ -53,11 +83,11 @@ def check_inputs(tool: dict, args: dict, user_text: str = "", seen_text: str = "
     args = {k: v for k, v in args.items() if v not in (None, "")}
     missing = [f for f in schema.get("required", []) if f not in args]
 
-    # The LLM may invent an email or an ID. Such values must appear in the chat,
+    # The LLM may invent an email, amount or ID. Such values must appear in the chat,
     # so an invented one is treated as missing and the user is asked instead.
     for name, rule in schema.get("properties", {}).items():
         source = {"user": user_text, "chat": seen_text}.get(rule.get("must_come_from"))
-        if source is not None and name in args and str(args[name]).lower() not in source.lower():
+        if source is not None and name in args and not was_given(name, args[name], source):
             args.pop(name)
             missing.append(name)
 
@@ -84,6 +114,13 @@ def check_inputs(tool: dict, args: dict, user_text: str = "", seen_text: str = "
         except ValueError:
             mistakes.append("dates: not a real calendar date")
     return clean, missing, mistakes, blocked
+
+
+def is_no(answer: str) -> bool:
+    """A plain refusal. 'No, send it to someone else' is a change, not a refusal."""
+    return bool(re.fullmatch(
+        r"\s*(n|no|nope|no thanks|no thank you|not now|stop|cancel|cancel it|cancel that|never ?mind|leave it|forget it|"
+        r"don'?t|do not|don'?t do it|no,? cancel( it)?|never ?mind,? cancel( it)?)[.! ]*", answer.replace("’", "'"), re.I))
 
 
 def is_yes(answer: str) -> bool:

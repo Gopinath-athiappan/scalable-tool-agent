@@ -48,13 +48,15 @@
     },
     "amount": {
      "type": "number",
-     "description": "Invoice total",
-     "exclusiveMinimum": 0
+     "description": "Invoice total, exactly as the user gave it",
+     "exclusiveMinimum": 0,
+     "must_come_from": "user"
     },
     "currency": {
      "type": "string",
-     "description": "3-letter currency code, such as USD for $",
-     "pattern": "^[A-Z]{3}$"
+     "description": "3-letter code of the currency the user gave, such as USD for $",
+     "pattern": "^[A-Z]{3}$",
+     "must_come_from": "user"
     },
     "note": {
      "type": "string",
@@ -62,7 +64,7 @@
     },
     "send_now": {
      "type": "boolean",
-     "description": "True if the user also asked to send the invoice"
+     "description": "True only if the user asked to send the invoice, not just to create or draft it"
     }
    },
    "required": [

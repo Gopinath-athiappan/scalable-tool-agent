@@ -49,7 +49,8 @@ find_tools -> choose_tool -> check_inputs -> get_approval -> run_tool -> back to
 |---|---|
 | The flow, as a LangGraph graph | `agent/graph.py` |
 | Tool search (vectors + exact words) | `agent/retriever.py` |
-| Input checks, with no LLM | `agent/guardrails.py` |
+| Checks on inputs and replies, with no LLM | `agent/guardrails.py` |
+| Prompts, one file per step and version | `data/prompts/` |
 | Running APIs, with safe retries | `agent/tools.py` |
 | Tables: `api_store`, `article_store`, `prompts`, `request_log` | `agent/db.py` |
 | Gemini, and the offline fallback | `agent/llm.py`, `agent/offline_llm.py` |
@@ -59,6 +60,7 @@ find_tools -> choose_tool -> check_inputs -> get_approval -> run_tool -> back to
 
 ```bash
 python -m pytest                       # behaviour and guardrails, no keys needed
+python -m scripts.scenarios            # 22 full conversations with the real LLM, pass or fail
 python -m scripts.evaluate             # is the right tool found at 50, 114 and 500 tools?
 python -m scripts.evaluate --llm       # also: right tool, right inputs, and "top 5" against "show everything"
 python -m scripts.evaluate --llm --langsmith # also records all three scores in LangSmith

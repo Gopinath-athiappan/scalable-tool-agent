@@ -44,12 +44,14 @@ class OfflineLLM:
 
         if "invoice" in low and re.search(r"\b(send|create|make)\b", low):
             made = done.get("create_invoice", {})
+            send = "send" in low and not re.search(r"(don.?t|do not|without) send", low)
             if made.get("ok"):
-                if "send" in low and "send_invoice" not in done:
+                if send and "send_invoice" not in done:
                     return call("send_invoice", invoice_id=made["id"])
                 return DONE
-            args = {"send_now": "send" in low}
-            if money := re.search(r"([$₹€£])\s?(\d+(?:\.\d+)?)", text):
+            args = {"send_now": send}
+            if amounts := list(re.finditer(r"([$₹€£])\s?(\d+(?:\.\d+)?)", text)):
+                money = amounts[-1]          # the newest amount, if the user changed it
                 args |= {"amount": float(money[2]), "currency": CURRENCY[money[1]]}
             if email := re.search(r"[\w.+-]+@[\w-]+\.[\w.-]*\w", text):
                 args["recipient_email"] = email[0]

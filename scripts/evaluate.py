@@ -18,7 +18,9 @@ from agent import config, db                              # noqa: E402
 from agent.embeddings import make_embedder                # noqa: E402
 from agent.limits import Cache, DailyLimit                # noqa: E402
 from agent.load_data import load                          # noqa: E402
+from agent.prompts import get_prompt                      # noqa: E402
 from agent.retriever import ToolRetriever                 # noqa: E402
+from agent.tools import BUILT_IN                          # noqa: E402
 
 SIZES = (50, 114, 500)
 QUESTIONS = json.loads((config.DATA / "test_questions.json").read_text())
@@ -63,8 +65,9 @@ def first_choice(llm, tools: list[dict], question: str) -> dict:
     """
     if llm.name != "gemini":
         return ask_first_choice(llm, tools, question)
-    names = hashlib.sha256(json.dumps(tools, sort_keys=True).encode()).hexdigest()
-    cache, key = Cache("choices"), f"{config.GEMINI_MODEL}|{date.today():%Y-%m}|{names}|{question}"
+    # A changed tool or prompt gives a new key, so old answers are never mixed with new ones.
+    setup = json.dumps([tools, db.load_prompt(db.connect(), "choose_tool")], sort_keys=True)
+    cache, key = Cache("choices"), f"{config.GEMINI_MODEL}|{date.today():%Y-%m}|{hashlib.sha256(setup.encode()).hexdigest()}|{question}"
     saved = cache.get(key)
     if saved is None:
         saved = json.dumps(ask_first_choice(llm, tools, question))
@@ -74,8 +77,9 @@ def first_choice(llm, tools: list[dict], question: str) -> dict:
 
 def ask_first_choice(llm, tools: list[dict], question: str) -> dict:
     from langchain_core.messages import HumanMessage
-    prompt = "Call the one tool that best fits the user's request. Never invent inputs. Today is " + date.today().isoformat()
-    answer = llm.choose(prompt, [HumanMessage(question, additional_kwargs={"new_request": True})], tools)
+    # The same prompt and built-in tools as in the real chat, so the scores describe the real agent.
+    prompt = get_prompt(db.connect(), "choose_tool")
+    answer = llm.choose(prompt, [HumanMessage(question, additional_kwargs={"new_request": True})], [*tools, *BUILT_IN.values()])
     call = answer.tool_calls[0] if answer.tool_calls else {"name": "", "args": {}}
     return {"tool": call["name"], "inputs": call["args"], "tokens": (answer.usage_metadata or {}).get("input_tokens", 0)}
 
