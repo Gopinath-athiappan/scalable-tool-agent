@@ -257,6 +257,18 @@ def test_daily_limit_stops_at_once(monkeypatch):
         limits.with_wait(used_up)
 
 
+def test_busy_model_is_tried_again(monkeypatch):
+    waits, answers = [], [RuntimeError("503 UNAVAILABLE. high demand")] * 2 + ["fine"]
+    monkeypatch.setattr(limits.time, "sleep", waits.append)
+
+    def ask():
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+    assert limits.with_wait(ask) == "fine" and waits == [2, 4]
+
+
 def test_other_errors_are_not_retried():
     calls = []
     with pytest.raises(ValueError):

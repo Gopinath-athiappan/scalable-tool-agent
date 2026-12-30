@@ -11,12 +11,19 @@ class DailyLimit(Exception):
 
 
 def with_wait(action, tries: int = 8):
-    """Run action(). If Gemini says 'too many requests', wait as long as it asks and try again."""
+    """Run action(). If Gemini is over its limit or too busy, wait and try again."""
     for attempt in range(1, tries + 1):
         try:
             return action()
         except Exception as error:
             text = str(error)
+            if "503" in text and "UNAVAILABLE" in text:      # Google's servers are overloaded
+                if attempt >= 6:
+                    raise
+                seconds = 2 ** attempt                       # 2, 4, 8, 16, 32
+                print(f"   . Gemini is busy, trying again in {seconds}s")
+                time.sleep(seconds)
+                continue
             if "429" not in text and "RESOURCE_EXHAUSTED" not in text:
                 raise
             if "PerDay" in text or "per day" in text:
