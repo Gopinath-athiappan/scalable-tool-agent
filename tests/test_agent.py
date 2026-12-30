@@ -1,0 +1,241 @@
+"""Run with: python -m pytest. No keys or network needed."""
+import json
+
+import pytest
+from langchain_core.messages import AIMessage
+
+from agent import config
+from agent.app import Agent
+from agent.db import load_prompt
+from agent.embeddings import OfflineEmbedder
+from agent.guardrails import build_model, check_inputs, is_yes
+from agent.load_data import load, read_tools
+from agent.offline_llm import OfflineLLM, call
+from agent.retriever import ToolRetriever
+from scripts import evaluate
+
+
+@pytest.fixture
+def make_agent(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DB_PATH", tmp_path / "test.db")
+    monkeypatch.setattr(config, "RETRY_WAIT", 0)
+    return lambda llm=None, paypal=None: Agent(llm or OfflineLLM(), OfflineEmbedder(), paypal)
+
+
+class ScriptedLLM(OfflineLLM):
+    """Returns a fixed list of choices, to test how the graph reacts to a badly behaved LLM."""
+
+    def __init__(self, *choices):
+        self.choices = list(choices)
+
+    def choose(self, prompt, messages, tools):
+        return self.choices.pop(0) if self.choices else AIMessage("DONE")
+
+
+def writes(agent):
+    return [c for c in agent.paypal.calls if c[0] != "GET"]
+
+
+# --- Sample requests ---------------------------------------------
+
+def test_invoice_asks_for_email_then_approval_then_creates_and_sends(make_agent):
+    agent = make_agent()
+    assert agent.send("Send an invoice for $50")["kind"] == "question"
+    approval = agent.send("asha@example.com")
+    assert approval["kind"] == "approval" and "50.00 USD to asha@example.com" in approval["text"]
+    assert writes(agent) == []                       # nothing happens before the yes
+    assert agent.send("yes")["kind"] == "reply"
+    assert [i["status"] for i in agent.paypal.invoices.values()] == ["SENT"]
+    assert len(writes(agent)) == 2                   # one create, one send
+
+
+def test_sales_total_is_added_up_by_code(make_agent):
+    assert "755.74 USD" in make_agent().send("What was my total sales volume last month?")["text"]
+
+
+def test_disputes_are_filtered_by_customer(make_agent):
+    agent = make_agent()
+    text = agent.send("Is there a dispute open from user_123?")["text"]
+    assert "PP-D-1001" in text and "PP-D-1002" not in text
+    assert "no matching" in agent.send("Is there a dispute open from user_999?")["text"]
+
+
+def test_system_search_lists_tools_and_past_requests(make_agent):
+    agent = make_agent()
+    assert "create_invoice" in agent.send("What tools are available for managing invoices?")["text"]
+    agent.send("Is there a dispute open from user_123?")
+    text = agent.send("What's the status of my last request?")["text"]
+    assert "user_123" in text and "Success" in text
+    assert "no earlier requests" in agent.send("What's the status of my last request?", chat="other")["text"]
+
+
+def test_articles_answer_how_to_questions(make_agent):
+    assert "evidence" in make_agent().send("How do I respond to a dispute?")["text"]
+
+
+# --- Guardrails --------------------------------------------------------------
+
+def test_no_means_nothing_is_done(make_agent):
+    agent = make_agent()
+    agent.send("Send an invoice for $50 to asha@example.com")
+    agent.send("no")
+    assert writes(agent) == []
+
+
+@pytest.mark.parametrize("answer,expected", [("yes", True), ("Go ahead!", True), ("no", False),
+                                             ("yes but make it $60", False), ("", False), ("not ok", False)])
+def test_only_a_clear_yes_is_approval(answer, expected):
+    assert is_yes(answer) is expected
+
+
+def test_invented_email_is_treated_as_missing(make_agent):
+    agent = make_agent(ScriptedLLM(call("create_invoice", recipient_email="made@up.com", amount=5, currency="USD")))
+    assert agent.send("Create an invoice for $5")["kind"] == "question"
+
+
+def test_tool_that_was_not_retrieved_cannot_run(make_agent):
+    agent = make_agent(ScriptedLLM(call("delete_webhook", webhook_id="1")))
+    agent.send("Is there a dispute open? 1")
+    assert agent.paypal.calls == []
+
+
+def test_yes_covers_only_the_invoice_it_was_given_for(make_agent):
+    agent = make_agent(ScriptedLLM(
+        call("create_invoice", recipient_email="a@b.com", amount=5, currency="USD", send_now=True),
+        call("send_invoice", invoice_id="INV2-9999")))
+    agent.send("Create and send an invoice for $5 to a@b.com, like INV2-9999")
+    assert agent.send("yes")["kind"] == "approval"   # a different invoice needs its own yes
+
+
+def test_input_rules():
+    tool = next(t for t in read_tools() if t["name"] == "create_invoice")
+    text = "a@b.com"
+    good = {"recipient_email": text, "amount": 50, "currency": "USD"}
+    assert check_inputs(tool, good, text, text)[1:] == ([], [], [])
+    for bad in ({"currency": "dollars"}, {"amount": "fifty"}, {"surprise": 1}):       # the LLM may correct these
+        assert check_inputs(tool, good | bad, text, text)[2] and not check_inputs(tool, good | bad, text, text)[3], bad
+    for bad in ({"amount": -1}, {"amount": 0}, {"amount": 5000}, {"amount": 1.234}):  # it may not touch these
+        assert check_inputs(tool, good | bad, text, text)[3], bad
+    assert check_inputs(tool, {"amount": 50}, "", "")[1] == ["recipient_email", "currency"]
+
+
+def test_limit_also_covers_nested_amounts():
+    tool = next(t for t in read_tools() if t["name"] == "create_batch_payout")
+    items = [{"amount": {"value": "600.00", "currency": "USD"}}] * 2
+    assert "limit" in check_inputs(tool, {"sender_batch_header": {}, "items": items})[3][0]
+
+
+def test_date_range_limit():
+    tool = next(t for t in read_tools() if t["name"] == "list_transactions")
+    assert not check_inputs(tool, {"start_date": "2026-10-01", "end_date": "2026-10-31"})[2]
+    assert check_inputs(tool, {"start_date": "2026-01-01", "end_date": "2026-10-31"})[2]
+    assert check_inputs(tool, {"start_date": "2026-02-31", "end_date": "2026-03-01"})[2]
+
+
+def test_llm_can_correct_a_wrong_format(make_agent):
+    wrong = dict(recipient_email="a@b.com", amount=5, currency="dollars")
+    agent = make_agent(ScriptedLLM(call("create_invoice", **wrong), call("create_invoice", **wrong | {"currency": "USD"})))
+    answer = agent.send("Create an invoice for 5 dollars to a@b.com")
+    assert answer["kind"] == "approval" and "5.00 USD" in answer["text"]
+
+
+def test_llm_is_told_whether_it_may_try_again(make_agent):
+    def told(**change):
+        args = dict(recipient_email="a@b.com", amount=5, currency="USD") | change
+        agent = make_agent(ScriptedLLM(call("create_invoice", **args)))
+        chat = str(change)
+        agent.send("Create an invoice for a@b.com", chat=chat)
+        messages = agent.graph.get_state({"configurable": {"thread_id": chat}}).values["messages"]
+        return json.loads([m for m in messages if m.type == "tool"][-1].content)["try_again"]
+    assert told(currency="dollars") is True
+    assert told(amount=5000) is False
+
+
+def test_active_prompts_match_the_flow(make_agent):
+    conn = make_agent().conn
+    assert "try_again" in load_prompt(conn, "choose_tool")
+    assert "follow-up question" in load_prompt(conn, "reply")
+
+
+def test_agent_stops_if_the_llm_loops(make_agent):
+    agent = make_agent(ScriptedLLM(*[call("system_search", about="tools", query="x") for _ in range(50)]))
+    assert "too many steps" in agent.send("loop")["text"]
+
+
+def test_search_again_has_a_limit(make_agent):
+    agent = make_agent(ScriptedLLM(*[call("search_tools", query="x") for _ in range(4)]))
+    assert "Search limit" in agent.send("something odd")["text"]
+
+
+# --- Failures and saved state ------------------------------------------------
+
+@pytest.mark.parametrize("timeouts", [["before"], ["after"], [None, "before"], [None, "after"]])
+def test_timeout_never_creates_or_sends_twice(make_agent, timeouts):
+    agent = make_agent()
+    agent.send("Send an invoice for $50 to asha@example.com")
+    agent.paypal.timeouts = timeouts
+    assert "was sent" in agent.send("yes")["text"]
+    assert len(agent.paypal.invoices) == 1
+
+
+def test_gives_up_after_three_timeouts_and_says_so(make_agent):
+    agent = make_agent()
+    agent.send("Send an invoice for $50 to asha@example.com")
+    agent.paypal.timeouts = ["before"] * 3
+    assert "unknown" in agent.send("yes")["text"]
+    assert "Failed" in agent.send("What's the status of my last request?")["text"]
+
+
+def test_waiting_question_survives_a_restart(make_agent):
+    make_agent().send("Send an invoice for $50")
+    assert make_agent().send("asha@example.com")["kind"] == "approval"   # a new Agent, same database
+
+
+def test_chat_recovers_after_the_llm_crashes(make_agent):
+    class Broken(OfflineLLM):
+        def write(self, *a):
+            raise ConnectionError("LLM is down")
+    agent = make_agent(Broken())
+    with pytest.raises(ConnectionError):
+        agent.send("Send an invoice for $50")
+    agent = make_agent()
+    assert "Failed" in agent.send("What's the status of my last request?")["text"]
+    messages = agent.graph.get_state({"configurable": {"thread_id": "main"}}).values["messages"]
+    asked = {c["id"] for m in messages if isinstance(m, AIMessage) for c in m.tool_calls}
+    assert asked == {m.tool_call_id for m in messages if m.type == "tool"}
+
+
+# --- 500 tools and Gemini format ---------------------------------------------
+
+def test_500_tools_load_and_every_schema_is_valid(make_agent):
+    agent = make_agent()
+    assert load(agent.conn, agent.embedder, 500) == 500
+    retriever = ToolRetriever(agent.conn, agent.embedder)
+    assert retriever.search("create invoice in accounting")[0]["name"] == "accounting_create_invoice"
+    for tool in retriever.tools:
+        build_model(tool["input_schema"])
+
+
+def test_input_scoring():
+    q = {"inputs": {"amount": 50, "currency": "USD"}}
+    want = evaluate.expected_inputs(q)
+    assert evaluate.inputs_right(want, {"amount": "50.00", "currency": "usd", "note": "extra is fine"})
+    assert not evaluate.inputs_right(want, {"amount": 5, "currency": "USD"})
+    assert not evaluate.inputs_right(want, {"amount": 50})
+    dates = evaluate.expected_inputs({"inputs": {"start_date": "{last_month_start}"}})
+    assert dates["start_date"].endswith("-01")
+
+
+def test_evaluation_scores_tool_and_inputs(make_agent):
+    scores = evaluate.test_llm(make_agent().retriever, OfflineLLM())["all tools"]
+    assert scores["errors"] == 0 and scores["right_tool"] >= 3 and scores["right_inputs"] >= 3
+
+
+def test_gemini_accepts_the_tool_format():
+    """Builds the request without sending it."""
+    from langchain_google_genai import ChatGoogleGenerativeAI
+    from agent.llm import for_llm
+    from agent.tools import BUILT_IN
+    tools = [for_llm(t) for t in [*read_tools(500), *BUILT_IN.values()]]
+    model = ChatGoogleGenerativeAI(model="gemini-test", google_api_key="dummy").bind_tools(tools)
+    assert "create_invoice" in json.dumps(model.kwargs, default=str)
