@@ -1,0 +1,22 @@
+[
+ {"question": "What did we bring in between 1 and 15 November 2026?", "tools": ["list_transactions"], "inputs": {"start_date": "2026-11-01", "end_date": "2026-11-15"}},
+ {"question": "Write up a bill of 120 euros for kavya@example.com, but keep it as a draft", "tools": ["create_invoice"], "inputs": {"recipient_email": "kavya@example.com", "amount": 120, "currency": "EUR"}},
+ {"question": "The draft INV2-41 looks good, let the client have it", "tools": ["send_invoice"], "inputs": {"invoice_id": "INV2-41"}},
+ {"question": "INV2-52 is overdue, give the client a gentle push", "tools": ["send_invoice_reminder"], "inputs": {"invoice_id": "INV2-52"}},
+ {"question": "Open INV2-63 so I can read it", "tools": ["show_invoice_details"], "inputs": {"invoice_id": "INV2-63"}},
+ {"question": "I gave the customer cash back for INV2-70, add that to the invoice", "tools": ["record_refund_for_invoice"], "inputs": {"invoice_id": "INV2-70"}},
+ {"question": "I logged a cash payment on INV2-71 by mistake, take it off", "tools": ["delete_external_payment"], "inputs": {"invoice_id": "INV2-71"}},
+ {"question": "Get rid of my old invoice template TEMP-9", "tools": ["delete_template"], "inputs": {"template_id": "TEMP-9"}},
+ {"question": "Which customers have complained and opened a case against me?", "tools": ["list_disputes"]},
+ {"question": "What is case PP-D-77 about?", "tools": ["show_dispute_details"], "inputs": {"id": "PP-D-77"}},
+ {"question": "I don't want to fight case PP-D-78, take the blame for it", "tools": ["accept_claim"], "inputs": {"id": "PP-D-78"}},
+ {"question": "Here is a photo of the signed delivery note, attach it to case PP-D-79", "tools": ["provide_evidence", "provide_supporting_information_for_dispute"], "inputs": {"id": "PP-D-79"}},
+ {"question": "The decision on case PP-D-80 is unfair, ask for it to be looked at again", "tools": ["appeal_dispute"], "inputs": {"id": "PP-D-80"}},
+ {"question": "How much do I have available in each currency?", "tools": ["list_all_balances"]},
+ {"question": "Is the reserved amount AUTH-5 still valid, or has it expired?", "tools": ["show_details_for_authorized_payment"], "inputs": {"authorization_id": "AUTH-5"}},
+ {"question": "The reservation AUTH-6 is about to run out, renew it", "tools": ["reauthorize_authorized_payment"], "inputs": {"authorization_id": "AUTH-6"}},
+ {"question": "Take the money now for reservation AUTH-7", "tools": ["capture_authorized_payment"], "inputs": {"authorization_id": "AUTH-7"}},
+ {"question": "The buyer sent the shoes back, so return what they paid in CAP-8", "tools": ["refund_captured_payment"], "inputs": {"capture_id": "CAP-8"}},
+ {"question": "Send this month's commission to all my sales partners together", "tools": ["create_batch_payout"]},
+ {"question": "Why was payout item ITEM-3 rejected?", "tools": ["show_payout_item_details"], "inputs": {"payout_item_id": "ITEM-3"}}
+]

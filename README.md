@@ -68,12 +68,13 @@ python -m scripts.evaluate --llm --langsmith # also records all three scores in 
 
 ## Results so far
 
-With Gemini embeddings, the right tool was in the top 5 for **28 of 30 questions at 50, 114 and 500 tools**. Adding exact word matches (hybrid search) lowered this to 20 of 30 at 500 tools, so the agent searches by meaning only. Details are in [results/results.md](results/results.md).
+With Gemini embeddings, the right tool was in the top 5 for **28 of 30 questions at 50, 114 and 500 tools**. Adding exact word matches (hybrid search) lowered this to 20 of 30 at 500 tools, so the agent searches by meaning only. 
+
+In the first test of the LLM's own choices at 500 tools, it picked the right tool at once for 13 of 30 questions from the top 5, and 10 of 30 when shown every tool, which used about 20 times the tokens. The cause and the fixes are in [results/history.md](results/history.md). The latest numbers are in [results/results.md](results/results.md).
 
 ## Known limits
 
-- The test of the LLM's own choices ("top 5" against "show everything") is not finished, because of the free daily limit.
-- 30 questions is a small test, and the same questions were used to choose the search mode.
+- The question sets are small: 30 used for tuning and 20 fresh ones.
 - Mock PayPal covers invoices, disputes and transactions. Other PayPal tools can be found and chosen, but report that they have no sample data.
 - Mock invoices are forgotten when the program stops. Chats and the request log are kept.
 - The 386 tools from other services are invented, and only test search at scale.

@@ -16,7 +16,7 @@ from agent.load_data import load, read_tools
 from agent.llm import for_llm
 from agent.offline_llm import OfflineLLM, call
 from agent.prompts import dates, get_prompt
-from agent.retriever import ToolRetriever
+from agent.retriever import ToolRetriever, search_again
 from agent import limits
 from scripts import evaluate
 
@@ -285,6 +285,31 @@ def test_changed_prompts_are_loaded_on_the_next_start(make_agent, monkeypatch, t
     assert load_prompt(make_agent().conn, "ask_user") == "A newer prompt"
 
 
+def test_searching_again_leads_to_the_tool_it_already_had(make_agent):
+    """Seen live: the LLM searched for 'capture authorized payment' while holding that very tool."""
+    agent = make_agent()
+    pick = evaluate.ask_llm(ScriptedLLM(call("search_tools", query="capture authorized payment"), call("capture_authorized_payment")),
+                            agent.retriever, [agent.retriever.by_name["capture_authorized_payment"]], "Collect the held money")
+    assert pick["tool"] == "capture_authorized_payment" and pick["searches"] == 1
+    names, message = search_again(agent.retriever, "capture authorized payment", ["capture_authorized_payment", "list_products"])
+    assert message["best_matches"][0] == "capture_authorized_payment" and "list_products" in names
+
+
+def test_no_service_tool_forces_the_llm_to_invent_inputs():
+    from agent.tools import BUILT_IN
+    assert all(for_llm(t)["function"]["parameters"]["required"] == [] for t in read_tools(500))
+    assert for_llm(BUILT_IN["search_tools"])["function"]["parameters"]["required"] == ["query"]
+
+
+def test_questions_name_real_tools_and_inputs():
+    tools = {t["name"]: t for t in read_tools(50)}
+    texts = [q["question"] for qs in evaluate.SETS.values() for q in qs]
+    assert len(texts) == len(set(texts)) == 50
+    for q in (q for qs in evaluate.SETS.values() for q in qs):
+        assert set(q["tools"]) <= set(tools), q
+        assert set(q.get("inputs", {})) <= set(tools[q["tools"][0]]["input_schema"]["properties"]), q
+
+
 def test_search_again_has_a_limit(make_agent):
     agent = make_agent(ScriptedLLM(*[call("search_tools", query="x") for _ in range(4)]))
     assert "Search limit" in agent.send("something odd")["text"]
@@ -409,7 +434,7 @@ def test_input_scoring():
 
 
 def test_evaluation_scores_tool_and_inputs(make_agent):
-    scores = evaluate.test_llm(make_agent().retriever, OfflineLLM())["all tools"]
+    scores = evaluate.test_llm(make_agent().retriever, OfflineLLM(), evaluate.SETS["tuning"])["all tools"]
     assert scores["errors"] == 0 and scores["right_tool"] >= 3 and scores["right_inputs"] >= 3
 
 

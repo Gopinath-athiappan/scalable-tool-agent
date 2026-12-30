@@ -34,7 +34,11 @@
       "required": []
     }
   },
+  "balances.get": {
+    "description": "Show how much money is in the PayPal account now, in total and per currency."
+  },
   "search.get": {
+    "description": "List transactions for a range of dates, with the totals for sales and refunds. Use it for sales volume, revenue and income.",
     "input_schema": {
       "type": "object",
       "properties": {

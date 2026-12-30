@@ -18,6 +18,7 @@ from langgraph.types import interrupt
 
 from . import config, db, guardrails
 from .prompts import get_prompt
+from .retriever import search_again
 from .tools import BUILT_IN
 
 
@@ -72,11 +73,8 @@ def build_graph(conn, llm, retriever, runner, checkpointer):
             result = {"ok": False, "error": "Search limit reached. No suitable tool was found."}
             return {"call": None, "messages": [answer_call(call, result)], "results": state["results"] + [
                 {"tool": "search_tools", "result": result}]}
-        found = [t["name"] for t in retriever.search(str(call["args"].get("query", "")), config.WIDER_K)]
-        # Add to the earlier tools, do not replace them: a later step may still need one.
-        earlier = [n for n in state["active_tools"] if n not in found]
-        return {"active_tools": found + earlier[:config.WIDER_K], "searches": state["searches"] + 1, "call": None,
-                "messages": [answer_call(call, {"ok": True, "found": found})]}
+        tools, message = search_again(retriever, str(call["args"].get("query", "")), state["active_tools"])
+        return {"active_tools": tools, "searches": state["searches"] + 1, "call": None, "messages": [answer_call(call, message)]}
 
     def choose_tool(state: State):
         """LLM: pick the next tool and fill in its inputs, or decide the request is finished."""

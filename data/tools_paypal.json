@@ -1240,7 +1240,7 @@
   "name": "list_transactions",
   "service": "paypal",
   "category": "Transaction Search",
-  "description": "Lists transactions. Specify one or more query parameters to filter the transaction that appear in the response. Notes: If you specify one or more optional query parameters, the ending_balance response field is empty.",
+  "description": "List transactions for a range of dates, with the totals for sales and refunds. Use it for sales volume, revenue and income.",
   "method": "GET",
   "path": "/v1/reporting/transactions",
   "input_schema": {
@@ -1268,7 +1268,7 @@
   "name": "list_all_balances",
   "service": "paypal",
   "category": "Transaction Search",
-  "description": "List all balances. Specify date time to list balances for that time that appear in the response. Notes: It takes a maximum of three hours for balances to appear in the list balances call. This call lists balances upto the previous three years.",
+  "description": "Show how much money is in the PayPal account now, in total and per currency.",
   "method": "GET",
   "path": "/v1/reporting/balances",
   "input_schema": {

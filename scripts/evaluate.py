@@ -1,7 +1,7 @@
 """Does the design hold up as tools grow from 50 to 500?
 
     python -m scripts.evaluate              # search only, works without keys
-    python -m scripts.evaluate --llm        # also: right tool chosen, right inputs? (needs a Gemini key)
+    python -m scripts.evaluate --llm        # also: right tool and inputs chosen? (needs a Gemini key)
     python -m scripts.evaluate --langsmith  # also: record it in LangSmith (add --llm to record all three scores)
 """
 import argparse
@@ -19,12 +19,15 @@ from agent.embeddings import make_embedder                # noqa: E402
 from agent.limits import Cache, DailyLimit                # noqa: E402
 from agent.load_data import load                          # noqa: E402
 from agent.prompts import get_prompt                      # noqa: E402
-from agent.retriever import ToolRetriever                 # noqa: E402
+from agent.retriever import ToolRetriever, search_again    # noqa: E402
 from agent.tools import BUILT_IN                          # noqa: E402
 
 SIZES = (50, 114, 500)
-LLM_SIZES = (500, 50)
-QUESTIONS = json.loads((config.DATA / "test_questions.json").read_text())
+LLM_SIZE = 500
+MAX_CHOICES = 3               # LLM decisions per question: it may search again before it picks a tool
+# The prompts and tool descriptions were improved with the first set, so only the fresh set is a fair score.
+SETS = {"tuning": json.loads((config.DATA / "test_questions.json").read_text()),
+        "fresh": json.loads((config.DATA / "test_questions_fresh.json").read_text())}
 
 
 def right_tool_found(tools: list[dict], question: dict) -> bool:
@@ -50,49 +53,61 @@ def inputs_right(expected: dict, given: dict) -> bool:
     return all(k in given and same(v, given[k]) for k, v in expected.items())
 
 
-def test_search(retriever) -> dict:
+def test_search(retriever, questions: list[dict]) -> dict:
     out = {}
     for mode in ("vector", "hybrid"):
         for k in (config.TOP_K, config.WIDER_K):
-            out[mode, k] = [q["question"] for q in QUESTIONS
+            out[mode, k] = [q["question"] for q in questions
                             if not right_tool_found(retriever.search(q["question"], k, mode=mode), q)]
     return out
 
 
-def first_choice(llm, tools: list[dict], question: str) -> dict:
-    """The first tool the LLM picks and the inputs it fills in. Nothing is run.
+def pick_tool(llm, retriever, tools: list[dict], question: str) -> dict:
+    """Let the LLM decide as in the real chat, until it picks a tool other than search_tools. Nothing is run.
 
     Gemini's answers are saved, so a run stopped by the daily limit can continue later.
     """
     if llm.name != "gemini":
-        return ask_first_choice(llm, tools, question)
+        return ask_llm(llm, retriever, tools, question)
     # A changed tool or prompt gives a new key, so old answers are never mixed with new ones.
-    setup = json.dumps([tools, db.load_prompt(db.connect(), "choose_tool")], sort_keys=True)
-    cache, key = Cache("choices"), f"{config.GEMINI_MODEL}|{date.today():%Y-%m}|{hashlib.sha256(setup.encode()).hexdigest()}|{question}"
+    setup = json.dumps([tools, db.load_prompt(db.connect(), "choose_tool"), MAX_CHOICES], sort_keys=True)
+    cache, key = Cache("picks"), f"{config.GEMINI_MODEL}|{date.today():%Y-%m}|{hashlib.sha256(setup.encode()).hexdigest()}|{question}"
     saved = cache.get(key)
     if saved is None:
-        saved = json.dumps(ask_first_choice(llm, tools, question))
+        saved = json.dumps(ask_llm(llm, retriever, tools, question))
         cache.put(key, saved)
     return json.loads(saved)
 
 
-def ask_first_choice(llm, tools: list[dict], question: str) -> dict:
-    from langchain_core.messages import HumanMessage
-    # The same prompt and built-in tools as in the real chat, so the scores describe the real agent.
+def ask_llm(llm, retriever, tools: list[dict], question: str) -> dict:
+    from langchain_core.messages import HumanMessage, ToolMessage
     prompt = get_prompt(db.connect(), "choose_tool")
-    answer = llm.choose(prompt, [HumanMessage(question, additional_kwargs={"new_request": True})], [*tools, *BUILT_IN.values()])
-    call = answer.tool_calls[0] if answer.tool_calls else {"name": "", "args": {}}
-    return {"tool": call["name"], "inputs": call["args"], "tokens": (answer.usage_metadata or {}).get("input_tokens", 0)}
+    messages = [HumanMessage(question, additional_kwargs={"new_request": True})]
+    names, tokens = [t["name"] for t in tools], 0
+    for searches in range(MAX_CHOICES):
+        answer = llm.choose(prompt, messages, [*(retriever.by_name[n] for n in names), *BUILT_IN.values()])
+        tokens += (answer.usage_metadata or {}).get("input_tokens", 0)
+        if not answer.tool_calls:
+            return {"tool": "", "inputs": {}, "searches": searches, "tokens": tokens}
+        first, *others = answer.tool_calls
+        if first["name"] != "search_tools":
+            return {"tool": first["name"], "inputs": first["args"], "searches": searches, "tokens": tokens}
+        found, note = search_again(retriever, str(first["args"].get("query", "")), names)
+        if len(names) < len(retriever.tools):        # "all tools" already shows everything
+            names = found
+        messages += [answer, ToolMessage(json.dumps(note), name=first["name"], tool_call_id=first["id"]),
+                     *(ToolMessage('{"ok": false, "try_again": true}', name=c["name"], tool_call_id=c["id"]) for c in others)]
+    return {"tool": "search_tools", "inputs": {}, "searches": MAX_CHOICES, "tokens": tokens}
 
 
-def test_llm(retriever, llm) -> dict:
+def test_llm(retriever, llm, questions: list[dict]) -> dict:
     """Top 5 only, compared with showing the LLM every tool."""
     out = {}
     for label, pick in (("top 5", retriever.search), ("all tools", lambda text: retriever.tools)):
-        score = {"right_tool": 0, "right_inputs": 0, "errors": 0, "tokens": 0}
-        for q in QUESTIONS:
+        score = {"right_tool": 0, "at_once": 0, "right_inputs": 0, "errors": 0, "tokens": 0, "wrong": []}
+        for q in questions:
             try:
-                choice = first_choice(llm, pick(q["question"]), q["question"])
+                choice = pick_tool(llm, retriever, pick(q["question"]), q["question"])
             except DailyLimit:
                 raise
             except Exception as error:
@@ -101,9 +116,12 @@ def test_llm(retriever, llm) -> dict:
                 continue
             right = choice["tool"] in q["tools"]
             score["right_tool"] += right
+            score["at_once"] += right and choice["searches"] == 0
             score["right_inputs"] += bool(q.get("inputs")) and right and inputs_right(expected_inputs(q), choice["inputs"])
             score["tokens"] += choice["tokens"]
-        out[label] = {**score, "tokens": score["tokens"] // len(QUESTIONS)}
+            if not right or not inputs_right(expected_inputs(q), choice["inputs"]):
+                score["wrong"].append(f'{q["question"]} -> {choice["tool"] or "no tool"} {json.dumps(choice["inputs"], ensure_ascii=False)[:150]}')
+        out[label] = {**score, "tokens": score["tokens"] // len(questions)}
     return out
 
 
@@ -112,7 +130,7 @@ def langsmith_parts(retriever, llm=None):
     def answer(inputs: dict) -> dict:
         tools = retriever.search(inputs["question"])
         out = {"found": [t["name"] for t in tools]}
-        return out | first_choice(llm, tools, inputs["question"]) if llm else out
+        return out | pick_tool(llm, retriever, tools, inputs["question"]) if llm else out
 
     def right_tool_in_top_5(outputs: dict, reference_outputs: dict) -> bool:
         return any(t in reference_outputs["tools"] for t in outputs["found"])
@@ -129,16 +147,16 @@ def langsmith_parts(retriever, llm=None):
     return answer, [right_tool_in_top_5] + ([right_tool_chosen, right_inputs] if llm else [])
 
 
-def record_in_langsmith(retriever, size: int, llm=None) -> None:
+def record_in_langsmith(retriever, set_name: str, llm=None) -> None:
     from langsmith import Client
-    client, name = Client(), "tool-questions-with-inputs"
+    client, name = Client(), f"tool-questions-{set_name}"
     if not client.has_dataset(dataset_name=name):
         dataset = client.create_dataset(name)
         client.create_examples(dataset_id=dataset.id, examples=[
             {"inputs": {"question": q["question"]}, "outputs": {"tools": q["tools"], "inputs": q.get("inputs", {})}}
-            for q in QUESTIONS])
+            for q in SETS[set_name]])
     answer, scorers = langsmith_parts(retriever, llm)
-    client.evaluate(answer, data=name, evaluators=scorers, experiment_prefix=f"{size}-tools")
+    client.evaluate(answer, data=name, evaluators=scorers, experiment_prefix=f"{set_name}-{len(retriever.tools)}-tools")
 
 
 def main() -> None:
@@ -151,45 +169,50 @@ def main() -> None:
     if args.langsmith and not config.LANGSMITH_ON:
         parser.error("--langsmith needs a real LANGSMITH_API_KEY in .env")
 
-    conn, embedder, n = db.connect(), make_embedder(), len(QUESTIONS)
-    lines = ["# Results", "", f"{n} questions, {date.today().isoformat()}, embeddings: `{embedder.name}`.", ""]
+    conn, embedder = db.connect(), make_embedder()
+    lines = ["# Results", "", f"{date.today().isoformat()}, embeddings: `{embedder.name}`"
+             + (f", LLM: `{config.GEMINI_MODEL}`" if args.llm else "") + ".", "",
+             f'- **Tuning set:** {len(SETS["tuning"])} questions, used to improve the prompts and tool descriptions.',
+             f'- **Fresh set:** {len(SETS["fresh"])} questions, written afterwards and not used for tuning. This is the fair score.', ""]
     if not config.GEMINI_API_KEY:
         lines += ["**These numbers come from the offline word-matching fallback, not from Gemini.** "
                   "They show the test works and how word matching behaves. They are not the design's real accuracy.", ""]
-    lines += ["## Was the right tool found?", "", "| Tools | Search | In top 5 | In top 15 |", "|---|---|---|---|"]
-    misses, llm_lines, llm, stopped = [], [], None, ""
+    lines += ["## Was the right tool found?", "", "| Questions | Tools | Search | In top 5 | In top 15 |", "|---|---|---|---|---|"]
+    notes, llm_lines, llm, stopped = [], [], None, ""
     if args.llm:
         from agent.llm import GeminiLLM
         llm = GeminiLLM()
-    with_inputs = sum(bool(q.get("inputs")) for q in QUESTIONS)
-    for size in SIZES:
+    for size in SIZES:                               # the last size stays loaded for the LLM test
         load(conn, embedder, size)
         retriever = ToolRetriever(conn, embedder)
-        found = test_search(retriever)
-        for mode in ("vector", "hybrid"):
-            lines.append(f"| {size} | {mode} | {n - len(found[mode, config.TOP_K])}/{n} | {n - len(found[mode, config.WIDER_K])}/{n} |")
-        misses = found[config.SEARCH_MODE, config.TOP_K]
-        if args.langsmith and not llm:
-            record_in_langsmith(retriever, size)
-    # The free tier allows few LLM calls a day, so ask only at the two sizes that matter, the largest first.
-    for size in LLM_SIZES if llm else ():
-        load(conn, embedder, size)
-        retriever = ToolRetriever(conn, embedder)
+        for set_name, questions in SETS.items():
+            found, n = test_search(retriever, questions), len(questions)
+            for mode in ("vector", "hybrid"):
+                lines.append(f"| {set_name} | {size} | {mode} | {n - len(found[mode, config.TOP_K])}/{n} | {n - len(found[mode, config.WIDER_K])}/{n} |")
+            if size == LLM_SIZE:
+                notes += ["", f"## Not in the top 5 at {size} tools: {set_name} set", "",
+                          *([f"- {m}" for m in found[config.SEARCH_MODE, config.TOP_K]] or ["None"])]
+    for set_name in ("fresh", "tuning"):             # the fair score first, in case the daily limit stops the run
+        questions, n = SETS[set_name], len(SETS[set_name])
+        with_inputs = sum(bool(q.get("inputs")) for q in questions)
         try:
-            for label, r in test_llm(retriever, llm).items():
-                llm_lines.append(f'| {size} | {label} | {r["right_tool"]}/{n} | {r["right_inputs"]}/{with_inputs} | {r["errors"]} | {r["tokens"]} |')
+            for label, r in (test_llm(retriever, llm, questions) if llm else {}).items():
+                llm_lines.append(f'| {set_name} | {label} | {r["right_tool"]}/{n} | {r["at_once"]}/{n} | '
+                                 f'{r["right_inputs"]}/{with_inputs} | {r["errors"]} | {r["tokens"]} |')
+                notes += ["", f"## Wrong tool or inputs: {set_name} set, LLM sees {label}", "", *([f"- {w}" for w in r["wrong"]] or ["None"])]
         except DailyLimit as error:
             stopped = f"{error} Finished answers are saved: run the same command again to continue."
             break
         if args.langsmith:
-            record_in_langsmith(retriever, size, llm)
+            record_in_langsmith(retriever, set_name, llm)
     if llm_lines:
-        lines += ["", "## Did the LLM choose the right tool and inputs?", "",
-                  "| Tools | LLM sees | Right tool | Right inputs | Errors | Input tokens per question |",
-                  "|---|---|---|---|---|---|", *llm_lines]
+        lines += ["", f"## Did the LLM choose the right tool and inputs? ({LLM_SIZE} tools)", "",
+                  f"The LLM may search again before it picks a tool, as in the real chat (at most {MAX_CHOICES} decisions).", "",
+                  "| Questions | LLM sees | Right tool | Without searching again | Right inputs | Errors | Input tokens per question |",
+                  "|---|---|---|---|---|---|---|", *llm_lines]
     if stopped:
         lines += ["", f"**LLM test not finished.** {stopped}"]
-    lines += ["", f"## Missed at {SIZES[-1]} tools ({config.SEARCH_MODE}, top 5)", "", *([f"- {m}" for m in misses] or ["None"])]
+    lines += notes
     text = "\n".join(lines) + "\n"
     (config.ROOT / "results" / "results.md").write_text(text)
     print(text)

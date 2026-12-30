@@ -75,6 +75,17 @@ class ToolRetriever:
         return [self.tools[i] for i in order[:k]]
 
 
+def search_again(retriever: ToolRetriever, query: str, current: list[str]) -> tuple[list[str], dict]:
+    """The LLM asked for another search. Return the new tool list and the message for the LLM.
+
+    Earlier tools are kept, because a later step may still need one.
+    """
+    found = [t["name"] for t in retriever.search(query, config.WIDER_K)]
+    message = {"ok": True, "best_matches": found[:config.TOP_K],
+               "next": "If one of these does the action, call it now, even if details are missing. Do not search for it again."}
+    return found + [n for n in current if n not in found][:config.WIDER_K], message
+
+
 def search_articles(conn, embedder, query: str, k: int = 3) -> list[dict]:
     rows = conn.execute("SELECT * FROM article_store ORDER BY id").fetchall()
     matrix = np.stack([np.frombuffer(r["vector"], dtype=np.float32) for r in rows])

@@ -16,7 +16,7 @@ def _real(name: str) -> str | None:
 
 
 GEMINI_API_KEY = _real("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_EMBEDDING_MODEL = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-2")
 
 # LangSmith reads its settings from the environment. With no real key we switch
