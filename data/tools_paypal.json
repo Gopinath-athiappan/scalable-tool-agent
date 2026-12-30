@@ -1,0 +1,3598 @@
+[
+ {
+  "name": "list_invoices",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Lists invoices. To filter the invoices that appear in the response, you can specify one or more optional query parameters.",
+  "method": "GET",
+  "path": "/v2/invoicing/invoices",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "The page number to be retrieved, for the list of templates. So, a combination of page=1 and page_size=20 returns the first 20 templates."
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "The maximum number of templates to return in the response."
+    },
+    "total_required": {
+     "type": "boolean",
+     "description": "Indicates whether the to show total_pages and total_items in the response."
+    },
+    "fields": {
+     "type": "string",
+     "description": "The fields to return in the response. Value is all or none. To return only the template name, ID, and default attributes, specify none."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Create a new draft invoice for a customer, for a given amount. This is the first step when the user wants to bill someone or send them a new invoice. The draft is then sent with send_invoice.",
+  "method": "POST",
+  "path": "/v2/invoicing/invoices",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "recipient_email": {
+     "type": "string",
+     "description": "Customer's email address. Never guess it.",
+     "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+     "must_come_from": "user"
+    },
+    "amount": {
+     "type": "number",
+     "description": "Invoice total, exactly as the user gave it",
+     "exclusiveMinimum": 0,
+     "must_come_from": "user"
+    },
+    "currency": {
+     "type": "string",
+     "description": "3-letter code of the currency the user gave, such as USD for $",
+     "pattern": "^[A-Z]{3}$",
+     "must_come_from": "user"
+    },
+    "note": {
+     "type": "string",
+     "description": "Optional note to the customer"
+    },
+    "send_now": {
+     "type": "boolean",
+     "description": "True only if the user asked to send the invoice, not just to create or draft it"
+    }
+   },
+   "required": [
+    "recipient_email",
+    "amount",
+    "currency"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "send_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Send an existing draft invoice to the customer, by invoice ID. For a new invoice, use create_invoice first.",
+  "method": "POST",
+  "path": "/v2/invoicing/invoices/{invoice_id}/send",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "ID returned by create_invoice or an invoice search",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "invoice_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "send_invoice_reminder",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Sends a reminder to the payer about an invoice, by ID. In the JSON request body, include a notification object that defines the subject of the reminder and other details. Notes: API caller can send only 2 reminders in a day. .",
+  "method": "POST",
+  "path": "/v2/invoicing/invoices/{invoice_id}/remind",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "subject": {
+     "type": "string",
+     "description": "The subject of the email that is sent as a notification to the recipient."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note to the payer. Note: User-provided values for this field will not be honored and the note will always be defaulted to a system-defined value."
+    },
+    "send_to_invoicer": {
+     "type": "boolean",
+     "description": "Indicates whether to send a copy of the email to the merchant."
+    },
+    "send_to_recipient": {
+     "type": "boolean",
+     "description": "Indicates whether to send a copy of the email to the recipient."
+    },
+    "additional_recipients": {
+     "type": "array",
+     "description": "An array of one or more CC: emails to which notifications are sent.",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "invoice_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "cancel_sent_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Cancels a sent invoice, by ID, and, optionally, sends a notification about the cancellation to the payer, merchant, and CC: emails.",
+  "method": "POST",
+  "path": "/v2/invoicing/invoices/{invoice_id}/cancel",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "subject": {
+     "type": "string",
+     "description": "The subject of the email that is sent as a notification to the recipient."
+    },
+    "note": {
+     "type": "string",
+     "description": "A note to the payer. Note: User-provided values for this field will not be honored and the note will always be defaulted to a system-defined value."
+    },
+    "send_to_invoicer": {
+     "type": "boolean",
+     "description": "Indicates whether to send a copy of the email to the merchant."
+    },
+    "send_to_recipient": {
+     "type": "boolean",
+     "description": "Indicates whether to send a copy of the email to the recipient."
+    },
+    "additional_recipients": {
+     "type": "array",
+     "description": "An array of one or more CC: emails to which notifications are sent.",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "invoice_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "record_payment_for_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Records a payment for the invoice. If no payment is due, the invoice is marked as PAID. Otherwise, the invoice is marked as PARTIALLY PAID.",
+  "method": "POST",
+  "path": "/v2/invoicing/invoices/{invoice_id}/payments",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "payment_id": {
+     "type": "string",
+     "description": "The ID for a PayPal payment transaction. Required for the PAYPAL payment type."
+    },
+    "payment_date": {
+     "type": "string",
+     "description": "The date when the invoice was paid, in Internet date and time format. For example, *yyyy*-*MM*-*dd* *z*."
+    },
+    "method": {
+     "type": "string",
+     "description": "The payment mode or method through which the invoicer can accept the payment.",
+     "enum": [
+      "BANK_TRANSFER",
+      "CASH",
+      "CHECK",
+      "CREDIT_CARD",
+      "DEBIT_CARD",
+      "PAYPAL",
+      "WIRE_TRANSFER",
+      "OTHER"
+     ]
+    },
+    "note": {
+     "type": "string",
+     "description": "A note associated with an external cash or check payment."
+    },
+    "amount": {
+     "type": "object",
+     "description": "The payment amount to record against the invoice. If you omit this parameter, the total invoice amount is marked as paid."
+    },
+    "shipping_info": {
+     "type": "object",
+     "description": "The recipient's shipping information. Includes the user's contact information, which includes name and address."
+    }
+   },
+   "required": [
+    "invoice_id",
+    "method"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "delete_external_payment",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Deletes an external payment, by invoice ID and transaction ID.",
+  "method": "DELETE",
+  "path": "/v2/invoicing/invoices/{invoice_id}/payments/{transaction_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "transaction_id": {
+     "type": "string",
+     "description": "The ID of the external refund transaction to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "invoice_id",
+    "transaction_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "record_refund_for_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Records a refund for the invoice. If all payments are refunded, the invoice is marked as REFUNDED. Otherwise, the invoice is marked as PARTIALLY REFUNDED.",
+  "method": "POST",
+  "path": "/v2/invoicing/invoices/{invoice_id}/refunds",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "refund_date": {
+     "type": "string",
+     "description": "The date when the invoice was refunded, in Internet date format. For example, 2014-02-27."
+    },
+    "amount": {
+     "type": "object",
+     "description": "The amount to record as refunded. If you omit the amount, the total invoice paid amount is recorded as refunded."
+    },
+    "method": {
+     "type": "string",
+     "description": "The payment mode or method through which the invoicer can accept the payments.",
+     "enum": [
+      "BANK_TRANSFER",
+      "CASH",
+      "CHECK",
+      "CREDIT_CARD",
+      "DEBIT_CARD",
+      "PAYPAL",
+      "WIRE_TRANSFER",
+      "OTHER"
+     ]
+    }
+   },
+   "required": [
+    "invoice_id",
+    "method"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "delete_external_refund",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Deletes an external refund, by invoice ID and transaction ID.",
+  "method": "DELETE",
+  "path": "/v2/invoicing/invoices/{invoice_id}/refunds/{transaction_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "transaction_id": {
+     "type": "string",
+     "description": "The ID of the external refund transaction to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "invoice_id",
+    "transaction_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "generate_qr_code",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Generates a QR code for an invoice, by ID. The QR code is a PNG image in Base64-encoded format that corresponds to the invoice ID. You can generate a QR code for an invoice and add it to a paper or PDF invoice.",
+  "method": "POST",
+  "path": "/v2/invoicing/invoices/{invoice_id}/generate-qr-code",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "width": {
+     "type": "integer",
+     "description": "The width, in pixels, of the QR code image. Value is from 150 to 500."
+    },
+    "height": {
+     "type": "integer",
+     "description": "The height, in pixels, of the QR code image. Value is from 150 to 500."
+    },
+    "action": {
+     "type": "string",
+     "description": "The type of URL for which to generate a QR code. Valid values are pay and details."
+    }
+   },
+   "required": [
+    "invoice_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "generate_invoice_number",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Generates the next invoice number that is available to the merchant. The next invoice number uses the prefix and suffix from the last invoice number and increments the number by one. For example, the next invoice number after INVOICE-1234 is INVOICE-1235.",
+  "method": "POST",
+  "path": "/v2/invoicing/generate-next-invoice-number",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "fetch_id": {
+     "type": "boolean",
+     "description": "Optional to decide the number or ID."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "show_invoice_details",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Shows details for an invoice, by ID.",
+  "method": "GET",
+  "path": "/v2/invoicing/invoices/{invoice_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "invoice_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "fully_update_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Fully updates an invoice, by ID. In the JSON request body, include a complete invoice object. This call does not support partial updates. Notes: API caller can change/modify recipient only 2 times in 72 hours. .",
+  "method": "PUT",
+  "path": "/v2/invoicing/invoices/{invoice_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    },
+    "send_to_recipient": {
+     "type": "boolean",
+     "description": "Indicates whether to send the invoice update notification to the recipient."
+    },
+    "send_to_invoicer": {
+     "type": "boolean",
+     "description": "Indicates whether to send the invoice update notification to the merchant."
+    },
+    "detail": {
+     "type": "object",
+     "description": "The details of the invoice. Includes the invoice number, date, payment terms, and audit metadata."
+    },
+    "invoicer": {
+     "type": "object",
+     "description": "The invoicer information. Includes the business name, email, address, phone, fax, tax ID, additional notes, and logo URL."
+    },
+    "primary_recipients": {
+     "type": "array",
+     "description": "The billing and shipping information. Includes name, email, address, phone and language.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "additional_recipients": {
+     "type": "array",
+     "description": "An array of one or more CC: emails to which notifications are sent.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "type": "array",
+     "description": "An array of invoice line item information.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "configuration": {
+     "type": "object",
+     "description": "The invoice configuration details. Includes partial payment, tip, and tax calculated after discount."
+    },
+    "amount": {
+     "type": "object",
+     "description": "The invoice amount summary of item total, discount, tax total and shipping.."
+    },
+    "payments": {
+     "type": "object",
+     "description": "List of payments registered against the invoice.."
+    },
+    "refunds": {
+     "type": "object",
+     "description": "List of refunds against this invoice. The invoicing refund details includes refund type, date, amount, and method."
+    }
+   },
+   "required": [
+    "invoice_id",
+    "detail"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "delete_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Deletes a draft or scheduled invoice, by ID. Deletes invoices in the draft or scheduled state only. For invoices that have already been sent, you can cancel the invoice . After you delete a draft or scheduled invoice, you can no longer use it or show its details.",
+  "method": "DELETE",
+  "path": "/v2/invoicing/invoices/{invoice_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string",
+     "description": "The ID of the draft invoice to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "invoice_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "search_for_invoices",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Searches for and lists invoices that match search criteria. If you pass multiple criteria, the response lists invoices that match all criteria.",
+  "method": "POST",
+  "path": "/v2/invoicing/search-invoices",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "The page number to be retrieved, for the list of templates. So, a combination of page=1 and page_size=20 returns the first 20 templates."
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "The maximum number of templates to return in the response."
+    },
+    "total_required": {
+     "type": "boolean",
+     "description": "Indicates whether the to show total_pages and total_items in the response."
+    },
+    "recipient_email": {
+     "type": "string",
+     "description": "Filters the search by the email address."
+    },
+    "recipient_first_name": {
+     "type": "string",
+     "description": "Filters the search by the recipient first name."
+    },
+    "recipient_last_name": {
+     "type": "string",
+     "description": "Filters the search by the recipient last name."
+    },
+    "recipient_business_name": {
+     "type": "string",
+     "description": "Filters the search by the recipient business name."
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "Filters the search by the invoice number."
+    },
+    "status": {
+     "type": "array",
+     "description": "An array of status values.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "reference": {
+     "type": "string",
+     "description": "The reference data. Includes a Purchase Order (PO) number."
+    },
+    "currency_code": {
+     "type": "string",
+     "description": "The three-character ISO-4217 currency code that identifies the currency."
+    },
+    "memo": {
+     "type": "string",
+     "description": "A private bookkeeping memo for the user."
+    },
+    "total_amount_range": {
+     "type": "object",
+     "description": "Filters the search by the total amount."
+    },
+    "invoice_date_range": {
+     "type": "object",
+     "description": "Filters the search by a date range for the invoice, in Internet date and time format."
+    },
+    "due_date_range": {
+     "type": "object",
+     "description": "Filters the search by a due date range for the invoice, in Internet date and time format."
+    },
+    "payment_date_range": {
+     "type": "object",
+     "description": "The date and time range. Filters invoices by creation date, invoice date, due date, and payment date."
+    },
+    "creation_date_range": {
+     "type": "object",
+     "description": "Filters the search by a creation date range for the invoice, in Internet date and time format."
+    },
+    "archived": {
+     "type": "boolean",
+     "description": "Indicates whether to list merchant-archived invoices in the response. Value is: true . Response lists only merchant-archived invoices. false ."
+    },
+    "fields": {
+     "type": "array",
+     "description": "A CSV file of fields to return for the user, if available. Because the invoice object can be very large, field filtering is required.",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_templates",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Lists merchant-created templates with associated details. The associated details include the emails, addresses, and phone numbers from the user's PayPal profile. The user can select which values to show in the business information section of their template.",
+  "method": "GET",
+  "path": "/v2/invoicing/templates",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "fields": {
+     "type": "string",
+     "description": "The fields to return in the response. Value is all or none. To return only the template name, ID, and default attributes, specify none."
+    },
+    "page": {
+     "type": "integer",
+     "description": "The page number to be retrieved, for the list of templates. So, a combination of page=1 and page_size=20 returns the first 20 templates."
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "The maximum number of templates to return in the response."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_template",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Creates an invoice template. You can use details from this template to create an invoice. You can create up to 50 templates. Note: Every merchant starts with three PayPal system templates that are optimized for the unit type billed. The template includes Quantity, Hours, and Amount.",
+  "method": "POST",
+  "path": "/v2/invoicing/templates",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The template name. Note: The template name must be unique."
+    },
+    "default_template": {
+     "type": "boolean",
+     "description": "Indicates whether this template is the default template. A invoicer can have one default template."
+    },
+    "template_info": {
+     "type": "object",
+     "description": "The template details. Includes invoicer business information, invoice recipients, items, and configuration."
+    },
+    "settings": {
+     "type": "object",
+     "description": "The template settings. Describes which fields to show or hide when you create an invoice."
+    },
+    "unit_of_measure": {
+     "type": "string",
+     "description": "The unit of measure for the template. Value is quantity, hours, or amount.",
+     "enum": [
+      "QUANTITY",
+      "HOURS",
+      "AMOUNT"
+     ]
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_template_details",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Shows details for a template, by ID.",
+  "method": "GET",
+  "path": "/v2/invoicing/templates/{template_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string",
+     "description": "The ID of the template to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "fully_update_template",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Fully updates a template, by ID. In the JSON request body, include a complete template object. This call does not support partial updates.",
+  "method": "PUT",
+  "path": "/v2/invoicing/templates/{template_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string",
+     "description": "The ID of the template to delete.",
+     "must_come_from": "chat"
+    },
+    "name": {
+     "type": "string",
+     "description": "The template name. Note: The template name must be unique."
+    },
+    "default_template": {
+     "type": "boolean",
+     "description": "Indicates whether this template is the default template. A invoicer can have one default template."
+    },
+    "template_info": {
+     "type": "object",
+     "description": "The template details. Includes invoicer business information, invoice recipients, items, and configuration."
+    },
+    "settings": {
+     "type": "object",
+     "description": "The template settings. Describes which fields to show or hide when you create an invoice."
+    },
+    "unit_of_measure": {
+     "type": "string",
+     "description": "The unit of measure for the template. Value is quantity, hours, or amount.",
+     "enum": [
+      "QUANTITY",
+      "HOURS",
+      "AMOUNT"
+     ]
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "delete_template",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Deletes a template, by ID.",
+  "method": "DELETE",
+  "path": "/v2/invoicing/templates/{template_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string",
+     "description": "The ID of the template to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_connections",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Lists connections to accounting platforms per merchant.",
+  "method": "GET",
+  "path": "/v2/invoicing/accounting-sync/merchant/connections",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_connection_status_for_an_invoice",
+  "service": "paypal",
+  "category": "Invoices",
+  "description": "Lists connections to accounting platforms per invoice.",
+  "method": "GET",
+  "path": "/v2/invoicing/accounting-sync/invoices/{id}/connections",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The invoice id of the account.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_disputes",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Lists disputes with a summary set of details, which shows the dispute_id , reason , status , dispute_state , dispute_life_cycle_stage , dispute_channel , dispute_amount , create_time and update_time fields. To filter the disputes in the response, specify one or more optional query parameters.",
+  "method": "GET",
+  "path": "/v1/customer/disputes",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "buyer_id": {
+     "type": "string",
+     "description": "Only disputes from this customer, such as user_123",
+     "must_come_from": "chat"
+    },
+    "only_open": {
+     "type": "boolean",
+     "description": "True to leave out resolved disputes"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "show_dispute_details",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Shows details for a dispute, by ID. Note: The fields that appear in the response depend on the access. For example, if the merchant requests shows dispute details, the customer's email ID does not appear.",
+  "method": "GET",
+  "path": "/v1/customer/disputes/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "partially_update_dispute",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Partially updates a dispute, by ID. Seller can update the communication_detail value or The partner can add the partner action information.",
+  "method": "PATCH",
+  "path": "/v1/customer/disputes/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "provide_evidence",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Provides evidence for a dispute, by ID. A merchant can provide evidence for disputes with the WAITING_FOR_SELLER_RESPONSE status while customers can provide evidence for disputes with the WAITING_FOR_BUYER_RESPONSE status.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/provide-evidence",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "evidence-file": {
+     "type": "string",
+     "description": "A file with evidence."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "appeal_dispute",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Appeals a dispute, by ID. To appeal a dispute, use the appeal link in the HATEOAS links from the show dispute details response. If this link does not appear, you cannot appeal the dispute. Submit new evidence as a document or notes in the JSON request body.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/appeal",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "evidence-file": {
+     "type": "string",
+     "description": "A file with evidence."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accept_claim",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Accepts liability for a claim, by ID. When you accept liability for a claim, the dispute closes in the customer’s favor and PayPal automatically refunds money to the customer from the merchant's account.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/accept-claim",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "accept-claim-document": {
+     "type": "string",
+     "description": "A file with evidence."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "settle_dispute",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Important: This method is for sandbox use only. Settles a dispute in either the customer's or merchant's favor. Merchants can make this call in the sandbox to complete end-to-end dispute resolution testing, which mimics the dispute resolution that PayPal agents normally complete.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/adjudicate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "adjudication_outcome": {
+     "type": "string",
+     "description": "The outcome of the adjudication.",
+     "enum": [
+      "BUYER_FAVOR",
+      "SELLER_FAVOR"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "adjudication_outcome"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "update_dispute_status",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Important: This method is for sandbox use only. Updates the status of a dispute, by ID, from UNDER_REVIEW to either: WAITING_FOR_BUYER_RESPONSE WAITING_FOR_SELLER_RESPONSE This status change enables either the customer or merchant to submit evidence for the dispute.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/require-evidence",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "action": {
+     "type": "string",
+     "description": "The action. Indicates whether the state change enables the customer or merchant to submit evidence.",
+     "enum": [
+      "BUYER_EVIDENCE",
+      "SELLER_EVIDENCE"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "action"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "escalate_dispute_to_claim",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Escalates the dispute, by ID, to a PayPal claim. To make this call, the stage in the dispute lifecycle must be INQUIRY.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/escalate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "note": {
+     "type": "string",
+     "description": "The notes about the escalation of the dispute to a claim."
+    },
+    "buyer_escalation_reason": {
+     "type": "object",
+     "description": ""
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "send_message_about_dispute_to_other_party",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Sends a message about a dispute, by ID, to the other party in the dispute. Merchants and customers can only send messages if the dispute_life_cycle_stage value is INQUIRY. For constraints and rules regarding documents that can be attached as part of the message, see documents .",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/send-message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "message_document": {
+     "type": "string",
+     "description": "A file that contains any additional info about the message posted."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "make_offer_to_resolve_dispute",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Makes an offer to the other party to resolve a dispute, by ID. To make this call, the stage in the dispute lifecycle must be INQUIRY. If the customer accepts the offer, PayPal automatically makes a refund.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/make-offer",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "note": {
+     "type": "string",
+     "description": "The merchant's notes about the offer."
+    },
+    "offer_amount": {
+     "type": "object",
+     "description": "The amount proposed to resolve the dispute."
+    },
+    "return_shipping_address": {
+     "type": "object",
+     "description": "The return address for the item."
+    },
+    "invoice_id": {
+     "type": "string",
+     "description": "The merchant-provided ID of the invoice for the refund. This optional value maps the refund to an invoice ID in the merchant's system."
+    },
+    "offer_type": {
+     "type": "string",
+     "description": "The merchant-proposed offer type for the dispute.",
+     "enum": [
+      "REFUND",
+      "REFUND_WITH_RETURN",
+      "REFUND_WITH_REPLACEMENT",
+      "REPLACEMENT_WITHOUT_REFUND"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "note",
+    "offer_type"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accept_offer_to_resolve_dispute",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "The customer accepts the offer from merchant to resolve a dispute, by ID. PayPal automatically refunds the amount proposed by merchant to the customer.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/accept-offer",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "note": {
+     "type": "string",
+     "description": "The customer notes about accepting of offer. PayPal can but the merchant cannot view these notes."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "deny_offer_to_resolve_dispute",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Denies an offer that the merchant proposes for a dispute, by ID.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/deny-offer",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "note": {
+     "type": "string",
+     "description": "The customer notes about the denial of offer. PayPal can but the merchant cannot view these notes."
+    }
+   },
+   "required": [
+    "id",
+    "note"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "acknowledge_returned_item",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Acknowledges that the customer returned an item for a dispute, by ID. A merchant can make this request for disputes with the MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED reason. Allowed acknowledgement_type values for the request is available in dispute details allowed response options object.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/acknowledge-return-item",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "acknowledgement_document": {
+     "type": "string",
+     "description": "A file with evidence."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "provide_supporting_information_for_dispute",
+  "service": "paypal",
+  "category": "Disputes",
+  "description": "Provides supporting information for a dispute, by ID. A merchant or buyer can make this request for disputes if they find the provide-supporting-info link in the HATEOAS links in the list disputes response.",
+  "method": "POST",
+  "path": "/v1/customer/disputes/{id}/provide-supporting-info",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the dispute for which to provide the supporting information.",
+     "must_come_from": "chat"
+    },
+    "supporting document": {
+     "type": "string",
+     "description": "A file with evidence."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_transactions",
+  "service": "paypal",
+  "category": "Transaction Search",
+  "description": "List transactions for a range of dates, with the totals for sales and refunds. Use it for sales volume, revenue and income.",
+  "method": "GET",
+  "path": "/v1/reporting/transactions",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start_date": {
+     "type": "string",
+     "description": "First day, YYYY-MM-DD",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "end_date": {
+     "type": "string",
+     "description": "Last day, YYYY-MM-DD. At most 31 days in total",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+   },
+   "required": [
+    "start_date",
+    "end_date"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_all_balances",
+  "service": "paypal",
+  "category": "Transaction Search",
+  "description": "Show how much money is in the PayPal account now, in total and per currency.",
+  "method": "GET",
+  "path": "/v1/reporting/balances",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "as_of_time": {
+     "type": "string",
+     "description": "List balances in the response at the date time provided, will return the last refreshed balance in the system when not provided."
+    },
+    "currency_code": {
+     "type": "string",
+     "description": "Filters the transactions in the response by a three-character ISO-4217 currency code for the PayPal transaction currency."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "show_details_for_authorized_payment",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Shows details for an authorized payment, by ID.",
+  "method": "GET",
+  "path": "/v2/payments/authorizations/{authorization_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "authorization_id": {
+     "type": "string",
+     "description": "The ID of the authorized payment for which to show details.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "authorization_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "capture_authorized_payment",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Captures an authorized payment, by ID.",
+  "method": "POST",
+  "path": "/v2/payments/authorizations/{authorization_id}/capture",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "authorization_id": {
+     "type": "string",
+     "description": "The PayPal-generated ID for the authorized payment to capture.",
+     "must_come_from": "chat"
+    },
+    "amount": {
+     "type": "object",
+     "description": "The currency and amount for a financial transaction, such as a balance or payment due."
+    },
+    "invoice_id": {
+     "type": "string",
+     "description": "The API caller-provided external invoice number for this order. Appears in both the payer's transaction history and the emails that the payer receives."
+    },
+    "final_capture": {
+     "type": "boolean",
+     "description": "Indicates whether you can make additional captures against the authorized payment."
+    },
+    "payment_instruction": {
+     "type": "object",
+     "description": "Any additional payment instructions to be consider during payment processing."
+    },
+    "note_to_payer": {
+     "type": "string",
+     "description": "An informational note about this settlement. Appears in both the payer's transaction history and the emails that the payer receives."
+    },
+    "soft_descriptor": {
+     "type": "string",
+     "description": "The payment descriptor on the payer's account statement."
+    }
+   },
+   "required": [
+    "authorization_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "reauthorize_authorized_payment",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Reauthorizes an authorized PayPal account payment, by ID. To ensure that funds are still available, reauthorize a payment after its initial three-day honor period expires. Within the 29-day authorization period, you can issue multiple re-authorizations after the honor period expires.",
+  "method": "POST",
+  "path": "/v2/payments/authorizations/{authorization_id}/reauthorize",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "authorization_id": {
+     "type": "string",
+     "description": "The PayPal-generated ID for the authorized payment to reauthorize.",
+     "must_come_from": "chat"
+    },
+    "amount": {
+     "type": "object",
+     "description": "The currency and amount for a financial transaction, such as a balance or payment due."
+    }
+   },
+   "required": [
+    "authorization_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "void_authorized_payment",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Voids, or cancels, an authorized payment, by ID. You cannot void an authorized payment that has been fully captured.",
+  "method": "POST",
+  "path": "/v2/payments/authorizations/{authorization_id}/void",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "authorization_id": {
+     "type": "string",
+     "description": "The PayPal-generated ID for the authorized payment to void.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "authorization_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_captured_payment_details",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Shows details for a captured payment, by ID.",
+  "method": "GET",
+  "path": "/v2/payments/captures/{capture_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "capture_id": {
+     "type": "string",
+     "description": "The PayPal-generated ID for the captured payment for which to show details.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "capture_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "refund_captured_payment",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Refunds a captured payment, by ID. For a full refund, include an empty payload in the JSON request body. For a partial refund, include an amount object in the JSON request body.",
+  "method": "POST",
+  "path": "/v2/payments/captures/{capture_id}/refund",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "capture_id": {
+     "type": "string",
+     "description": "The PayPal-generated ID for the captured payment to refund.",
+     "must_come_from": "chat"
+    },
+    "amount": {
+     "type": "object",
+     "description": "The currency and amount for a financial transaction, such as a balance or payment due."
+    },
+    "custom_id": {
+     "type": "string",
+     "description": "The API caller-provided external ID. Used to reconcile API caller-initiated transactions with PayPal transactions."
+    },
+    "invoice_id": {
+     "type": "string",
+     "description": "The API caller-provided external invoice ID for this order. The pattern is defined by an external party and supports Unicode."
+    },
+    "note_to_payer": {
+     "type": "string",
+     "description": "The reason for the refund. Appears in both the payer's transaction history and the emails that the payer receives."
+    },
+    "payment_instruction": {
+     "type": "object",
+     "description": "Any additional payments instructions during refund payment processing."
+    }
+   },
+   "required": [
+    "capture_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "find_a_list_of_eligible_payment_methods",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Get a list of eligible payment methods based on the input parameters provided.",
+  "method": "POST",
+  "path": "/v2/payments/find-eligible-methods",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "customer": {
+     "type": "object",
+     "description": "Customer who is making a purchase from the merchant/partner."
+    },
+    "purchase_units": {
+     "type": "array",
+     "description": "Array of purchase units.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "preferences": {
+     "type": "object",
+     "description": "Preferences of merchant/partner consuming the API."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "show_refund_details",
+  "service": "paypal",
+  "category": "Payments",
+  "description": "Shows details for a refund, by ID.",
+  "method": "GET",
+  "path": "/v2/payments/refunds/{refund_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "refund_id": {
+     "type": "string",
+     "description": "The PayPal-generated ID for the refund for which to show details.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "refund_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_batch_payout",
+  "service": "paypal",
+  "category": "Payouts",
+  "description": "Creates a batch payout. In the JSON request body, pass a sender_batch_header and an items array. The sender_batch_header defines how to handle the payout. The items array defines the payout items. You can make payouts to one or more recipients. Notes: PayPal does not process duplicate payouts.",
+  "method": "POST",
+  "path": "/v1/payments/payouts",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sender_batch_header": {
+     "type": "object",
+     "description": "The sender-provided payout header for a payout request."
+    },
+    "items": {
+     "type": "array",
+     "description": "An array of individual payout items.",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "sender_batch_header",
+    "items"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_payout_batch_details",
+  "service": "paypal",
+  "category": "Payouts",
+  "description": "Shows the latest status of a batch payout. Includes the transaction status and other data for individual payout items.",
+  "method": "GET",
+  "path": "/v1/payments/payouts/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the payout for which to show details.",
+     "must_come_from": "chat"
+    },
+    "fields": {
+     "type": "string",
+     "description": "Shows details for only the specified fields."
+    },
+    "page": {
+     "type": "integer",
+     "description": "A non-zero integer representing the page of the results."
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "The maximum number of results to return at one time. Value is a non-negative, non-zero integer. If the user chooses pagination, the maximum page is 1000."
+    },
+    "total_required": {
+     "type": "boolean",
+     "description": "Indicates whether to show the total items and total pages count in the response."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "show_payout_item_details",
+  "service": "paypal",
+  "category": "Payouts",
+  "description": "Shows details for a payout item, by ID. A payout_item_id helps you identify denied payments. If a payment is denied, you can use the payout_item_id to identify the payment even if it lacks a transaction_id .",
+  "method": "GET",
+  "path": "/v1/payments/payouts-item/{payout_item_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "payout_item_id": {
+     "type": "string",
+     "description": "The ID of the payout item to cancel.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "payout_item_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "cancel_unclaimed_payout_item",
+  "service": "paypal",
+  "category": "Payouts",
+  "description": "Cancels an unclaimed payout item, by ID. If no one claims the unclaimed item within 30 days, the API automatically returns the funds to the sender. Use this call to cancel the unclaimed item before the automatic 30-day refund. You can cancel payout items with a transaction_status of UNCLAIMED .",
+  "method": "POST",
+  "path": "/v1/payments/payouts-item/{payout_item_id}/cancel",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "payout_item_id": {
+     "type": "string",
+     "description": "The ID of the payout item to cancel.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "payout_item_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_plans",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Lists billing plans.",
+  "method": "GET",
+  "path": "/v1/billing/plans",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "product_id": {
+     "type": "string",
+     "description": "Filters the response by a Product ID."
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "The number of items to return in the response."
+    },
+    "page": {
+     "type": "integer",
+     "description": "A non-zero integer which is the start index of the entire list of items to return in the response."
+    },
+    "total_required": {
+     "type": "boolean",
+     "description": "Indicates whether to show the total count in the response."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_plan",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Creates a plan that defines pricing and billing cycle details for subscriptions.",
+  "method": "POST",
+  "path": "/v1/billing/plans",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "product_id": {
+     "type": "string",
+     "description": "The ID of the product created through Catalog Products API."
+    },
+    "name": {
+     "type": "string",
+     "description": "The plan name."
+    },
+    "status": {
+     "type": "string",
+     "description": "The initial state of the plan. Allowed input values are CREATED and ACTIVE.",
+     "enum": [
+      "CREATED",
+      "INACTIVE",
+      "ACTIVE"
+     ]
+    },
+    "description": {
+     "type": "string",
+     "description": "The detailed description of the plan."
+    },
+    "billing_cycles": {
+     "type": "array",
+     "description": "An array of billing cycles for trial billing and regular billing. A plan can have at most two trial cycles and only one regular cycle.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "payment_preferences": {
+     "type": "object",
+     "description": "The payment preferences for a subscription."
+    },
+    "taxes": {
+     "type": "object",
+     "description": "The tax details."
+    },
+    "quantity_supported": {
+     "type": "boolean",
+     "description": "Indicates whether you can subscribe to this plan by providing a quantity for the goods or service."
+    }
+   },
+   "required": [
+    "name",
+    "billing_cycles",
+    "payment_preferences",
+    "product_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_plan_details",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Shows details for a plan, by ID.",
+  "method": "GET",
+  "path": "/v1/billing/plans/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "update_plan",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Updates a plan with the CREATED or ACTIVE status. For an INACTIVE plan, you can make only status updates.",
+  "method": "PATCH",
+  "path": "/v1/billing/plans/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "activate_plan",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Activates a plan, by ID.",
+  "method": "POST",
+  "path": "/v1/billing/plans/{id}/activate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "deactivate_plan",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Deactivates a plan, by ID.",
+  "method": "POST",
+  "path": "/v1/billing/plans/{id}/deactivate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "update_pricing",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Updates pricing for a plan. For example, you can update a regular billing cycle from $5 per month to $7 per month.",
+  "method": "POST",
+  "path": "/v1/billing/plans/{id}/update-pricing-schemes",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "pricing_schemes": {
+     "type": "array",
+     "description": "An array of pricing schemes.",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "pricing_schemes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "create_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Creates a subscription.",
+  "method": "POST",
+  "path": "/v1/billing/subscriptions",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "plan_id": {
+     "type": "string",
+     "description": "The ID of the plan."
+    },
+    "start_time": {
+     "type": "string",
+     "description": "The date and time when the subscription started, in Internet date and time format."
+    },
+    "quantity": {
+     "type": "string",
+     "description": "The quantity of the product in the subscription."
+    },
+    "shipping_amount": {
+     "type": "object",
+     "description": "The shipping charges."
+    },
+    "subscriber": {
+     "type": "object",
+     "description": "The customer who approves and pays for the order. The customer is also known as the payer."
+    },
+    "auto_renewal": {
+     "type": "boolean",
+     "description": "DEPRECATED. Indicates whether the subscription auto-renews after the billing cycles complete."
+    },
+    "application_context": {
+     "type": "object",
+     "description": "The application context, which customizes the payer experience during the subscription approval process with PayPal."
+    },
+    "custom_id": {
+     "type": "string",
+     "description": "The custom id for the subscription. Can be invoice id."
+    },
+    "plan": {
+     "type": "object",
+     "description": "An inline plan object to customise the subscription."
+    },
+    "merchant_inventory": {
+     "type": "object",
+     "description": "Merchant's inventory identifier details for the WPS hosted button."
+    }
+   },
+   "required": [
+    "plan_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_subscription_details",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Shows details for a subscription, by ID.",
+  "method": "GET",
+  "path": "/v1/billing/subscriptions/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "fields": {
+     "type": "string",
+     "description": "List of fields that are to be returned in the response. Possible value for fields are last_failed_payment and plan."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "update_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Updates a subscription which could be in ACTIVE or SUSPENDED status. You can override plan level default attributes by providing customised values for plan path in the patch request. You cannot update attributes that have already completed (Example - trial cycles can’t be updated if completed).",
+  "method": "PATCH",
+  "path": "/v1/billing/subscriptions/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "revise_plan_or_quantity_of_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Updates the quantity of the product or service in a subscription. You can also use this method to switch the plan and update the shipping_amount, shipping_address values for the subscription. This type of update requires the buyer's consent.",
+  "method": "POST",
+  "path": "/v1/billing/subscriptions/{id}/revise",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "plan_id": {
+     "type": "string",
+     "description": "The unique PayPal-generated ID for the plan."
+    },
+    "quantity": {
+     "type": "string",
+     "description": "The quantity of the product or service in the subscription."
+    },
+    "shipping_amount": {
+     "type": "object",
+     "description": "The shipping charges."
+    },
+    "shipping_address": {
+     "type": "object",
+     "description": "The shipping address of the subscriber."
+    },
+    "application_context": {
+     "type": "object",
+     "description": "The application context, which customizes the payer experience during the subscription approval process with PayPal."
+    },
+    "plan": {
+     "type": "object",
+     "description": "An inline plan object to customise the subscription."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "suspend_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Suspends the subscription.",
+  "method": "POST",
+  "path": "/v1/billing/subscriptions/{id}/suspend",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "reason": {
+     "type": "string",
+     "description": "The reason for suspension of the Subscription."
+    }
+   },
+   "required": [
+    "id",
+    "reason"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "cancel_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Cancels the subscription.",
+  "method": "POST",
+  "path": "/v1/billing/subscriptions/{id}/cancel",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "reason": {
+     "type": "string",
+     "description": "The reason for the cancellation of a subscription."
+    }
+   },
+   "required": [
+    "id",
+    "reason"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "activate_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Activates the subscription.",
+  "method": "POST",
+  "path": "/v1/billing/subscriptions/{id}/activate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "reason": {
+     "type": "string",
+     "description": "The reason for activation of a subscription. Required to reactivate the subscription."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "capture_authorized_payment_on_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Captures an authorized payment from the subscriber on the subscription.",
+  "method": "POST",
+  "path": "/v1/billing/subscriptions/{id}/capture",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "note": {
+     "type": "string",
+     "description": "The reason or note for the subscription charge."
+    },
+    "capture_type": {
+     "type": "string",
+     "description": "The type of capture.",
+     "enum": [
+      "OUTSTANDING_BALANCE"
+     ]
+    },
+    "amount": {
+     "type": "object",
+     "description": "The amount of the outstanding balance. This value cannot be greater than the current outstanding balance amount."
+    }
+   },
+   "required": [
+    "id",
+    "note",
+    "capture_type",
+    "amount"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_transactions_for_subscription",
+  "service": "paypal",
+  "category": "Subscriptions",
+  "description": "Lists transactions for a subscription.",
+  "method": "GET",
+  "path": "/v1/billing/subscriptions/{id}/transactions",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the subscription.",
+     "must_come_from": "chat"
+    },
+    "start_time": {
+     "type": "string",
+     "description": "The start time of the range of transactions to list."
+    },
+    "end_time": {
+     "type": "string",
+     "description": "The end time of the range of transactions to list."
+    }
+   },
+   "required": [
+    "id",
+    "start_time",
+    "end_time"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_products",
+  "service": "paypal",
+  "category": "Catalog Products",
+  "description": "Lists products.",
+  "method": "GET",
+  "path": "/v1/catalogs/products",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "page_size": {
+     "type": "integer",
+     "description": "The number of items to return in the response."
+    },
+    "page": {
+     "type": "integer",
+     "description": "A non-zero integer which is the start index of the entire list of items that are returned in the response."
+    },
+    "total_required": {
+     "type": "boolean",
+     "description": "Indicates whether to show the total items and total pages in the response."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_product",
+  "service": "paypal",
+  "category": "Catalog Products",
+  "description": "Creates a product.",
+  "method": "POST",
+  "path": "/v1/catalogs/products",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the product. You can specify the SKU for the product. If you omit the ID, the system generates it. System-generated IDs have the PROD- prefix."
+    },
+    "name": {
+     "type": "string",
+     "description": "The product name."
+    },
+    "description": {
+     "type": "string",
+     "description": "The product description."
+    },
+    "type": {
+     "type": "string",
+     "description": "The product type. Indicates whether the product is physical or digital goods, or a service.",
+     "enum": [
+      "PHYSICAL",
+      "DIGITAL",
+      "SERVICE"
+     ]
+    },
+    "category": {
+     "type": "string",
+     "description": "The product category."
+    },
+    "image_url": {
+     "type": "string",
+     "description": "The image URL for the product."
+    },
+    "home_url": {
+     "type": "string",
+     "description": "The home page URL for the product."
+    }
+   },
+   "required": [
+    "name",
+    "type"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_product_details",
+  "service": "paypal",
+  "category": "Catalog Products",
+  "description": "Shows details for a product, by ID.",
+  "method": "GET",
+  "path": "/v1/catalogs/products/{product_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "product_id": {
+     "type": "string",
+     "description": "The product ID.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "product_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "update_product",
+  "service": "paypal",
+  "category": "Catalog Products",
+  "description": "Updates a product, by ID. You can patch these attributes and objects: Attribute or object Operations description add, replace, remove category add, replace, remove image_url add, replace, remove home_url add, replace, remove",
+  "method": "PATCH",
+  "path": "/v1/catalogs/products/{product_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "product_id": {
+     "type": "string",
+     "description": "The product ID.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "product_id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "create_order",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Creates an order. Merchants and partners can add Level 2 and 3 data to payments to reduce risk and payment processing costs. For more information about processing payments, see checkout or multiparty checkout . Note: For error handling and troubleshooting, see Orders v2 errors .",
+  "method": "POST",
+  "path": "/v2/checkout/orders",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "intent": {
+     "type": "string",
+     "description": "The intent to either capture payment immediately or authorize a payment for an order after order creation.",
+     "enum": [
+      "CAPTURE",
+      "AUTHORIZE"
+     ]
+    },
+    "payer": {
+     "type": "object",
+     "description": "The customer who approves and pays for the order. The customer is also known as the payer."
+    },
+    "purchase_units": {
+     "type": "array",
+     "description": "An array of purchase units. Each purchase unit establishes a contract between a payer and the payee.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "payment_source": {
+     "type": "object",
+     "description": "The payment source definition."
+    },
+    "application_context": {
+     "type": "object",
+     "description": "Customizes the payer experience during the approval process for the payment with PayPal."
+    }
+   },
+   "required": [
+    "intent",
+    "purchase_units"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_order_details",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Shows details for an order, by ID. Note: For error handling and troubleshooting, see Orders v2 errors .",
+  "method": "GET",
+  "path": "/v2/checkout/orders/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the order for which to show details.",
+     "must_come_from": "chat"
+    },
+    "fields": {
+     "type": "string",
+     "description": "A comma-separated list of fields that should be returned for the order. Valid filter field is payment_source."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "update_order",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Updates an order with a CREATED or APPROVED status. You cannot update an order with the COMPLETED status. To make an update, you must provide a reference_id.",
+  "method": "PATCH",
+  "path": "/v2/checkout/orders/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the order to update.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "confirm_the_order",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Payer confirms their intent to pay for the the Order with the given payment source.",
+  "method": "POST",
+  "path": "/v2/checkout/orders/{id}/confirm-payment-source",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the order for which the payer confirms their intent to pay.",
+     "must_come_from": "chat"
+    },
+    "payment_source": {
+     "type": "object",
+     "description": "The payment source definition."
+    },
+    "application_context": {
+     "type": "object",
+     "description": "Customizes the payer confirmation experience."
+    }
+   },
+   "required": [
+    "id",
+    "payment_source"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "authorize_payment_for_order",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Authorizes payment for an order. To successfully authorize payment for an order, the buyer must first approve the order or a valid payment_source must be provided in the request.",
+  "method": "POST",
+  "path": "/v2/checkout/orders/{id}/authorize",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the order for which to authorize.",
+     "must_come_from": "chat"
+    },
+    "payment_source": {
+     "type": "object",
+     "description": "The payment source definition."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "capture_payment_for_order",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Captures payment for an order. To successfully capture payment for an order, the buyer must first approve the order or a valid payment_source must be provided in the request.",
+  "method": "POST",
+  "path": "/v2/checkout/orders/{id}/capture",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the order for which to capture a payment.",
+     "must_come_from": "chat"
+    },
+    "payment_source": {
+     "type": "object",
+     "description": "The payment source definition."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "add_tracking_information_for_an_order",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Adds tracking information for an Order.",
+  "method": "POST",
+  "path": "/v2/checkout/orders/{id}/track",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the order that the tracking information is associated with.",
+     "must_come_from": "chat"
+    },
+    "capture_id": {
+     "type": "string",
+     "description": "The PayPal capture ID."
+    },
+    "notify_payer": {
+     "type": "boolean",
+     "description": "If true, PayPal will send an email notification to the payer of the PayPal transaction."
+    },
+    "items": {
+     "type": "array",
+     "description": "An array of details of items in the shipment.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "tracking_number": {
+     "type": "string",
+     "description": "The tracking number for the shipment. This property supports Unicode."
+    },
+    "carrier": {
+     "type": "string",
+     "description": "The carrier for the shipment. Some carriers have a global version as well as local subsidiaries."
+    },
+    "carrier_name_other": {
+     "type": "string",
+     "description": "The name of the carrier for the shipment. Provide this value only if the carrier parameter is OTHER. This property supports Unicode."
+    }
+   },
+   "required": [
+    "id",
+    "capture_id",
+    "tracking_number",
+    "carrier"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "update_or_cancel_tracking_information_for_an_order",
+  "service": "paypal",
+  "category": "Orders",
+  "description": "Updates or cancels the tracking information for a PayPal order, by ID. Updatable attributes or objects: Attribute Op Notes items replace Using replace op for items will replace the entire items object with the value sent in request.",
+  "method": "PATCH",
+  "path": "/v2/checkout/orders/{id}/trackers/{tracker_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the order that the tracking information is associated with.",
+     "must_come_from": "chat"
+    },
+    "tracker_id": {
+     "type": "string",
+     "description": "The order tracking ID.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "tracker_id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "create_partner_referral",
+  "service": "paypal",
+  "category": "Partner Referrals",
+  "description": "Creates a partner referral that is shared by the partner or API caller. The partner referral is used to onboard the seller, and contains the seller's personal, business, financial and operations.",
+  "method": "POST",
+  "path": "/v2/customer/partner-referrals",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "Email address of the customer used to create the account."
+    },
+    "preferred_language_code": {
+     "type": "string",
+     "description": "The preferred locale code to use in the onboarding flow for the customer."
+    },
+    "tracking_id": {
+     "type": "string",
+     "description": "The partner's unique identifier for this customer in their system which can be used to track user in PayPal."
+    },
+    "partner_config_override": {
+     "type": "object",
+     "description": "The configuration property that the partner intends to override for this onboarding request."
+    },
+    "financial_instruments": {
+     "type": "object",
+     "description": "Array of financial instruments attached to the customer's account."
+    },
+    "operations": {
+     "type": "array",
+     "description": "An array of operations to perform for the customer while they share their data.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "products": {
+     "type": "array",
+     "description": "An array of PayPal products to which the partner wants to onboard the customer.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "capabilities": {
+     "type": "array",
+     "description": "An array of capabilities which the partner wants to enable for the selected products. Supported only when products are specified.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "outside_process_dependencies": {
+     "type": "array",
+     "description": "An array of dependent processes.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "legal_consents": {
+     "type": "array",
+     "description": "An array of all consents that the partner has received from this seller. If SHARE_DATA_CONSENT is not granted, PayPal does not store customer data.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "payout_attributes": {
+     "type": "object",
+     "description": "Payout specific attributes."
+    },
+    "legal_country_code": {
+     "type": "string",
+     "description": "Legal Country Code."
+    },
+    "individual_owners": {
+     "type": "array",
+     "description": "List of owners in the account. There should be only one primary account owner which is mentioned in their role_type.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "business_entity": {
+     "type": "object",
+     "description": "Business entity of the account."
+    }
+   },
+   "required": [
+    "operations",
+    "legal_consents"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_referral_data",
+  "service": "paypal",
+  "category": "Partner Referrals",
+  "description": "Shows details by ID for referral data that was shared by the partner or API caller.",
+  "method": "GET",
+  "path": "/v2/customer/partner-referrals/{partner_referral_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "partner_referral_id": {
+     "type": "string",
+     "description": "The ID of the partner-referrals data for which to show details.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "partner_referral_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_webhooks",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Lists webhooks for an app.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "anchor_type": {
+     "type": "string",
+     "description": "Filters the webhooks in the response by an anchor_id entity type.",
+     "enum": [
+      "APPLICATION",
+      "ACCOUNT"
+     ]
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_webhook",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Subscribes your webhook listener to events.",
+  "method": "POST",
+  "path": "/v1/notifications/webhooks",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "The URL that is configured to listen on localhost for incoming POST notification messages that contain event information."
+    },
+    "event_types": {
+     "type": "array",
+     "description": "An array of events to which to subscribe your webhook. To subscribe to all events, including events as they are added, specify the asterisk wild card.",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "url",
+    "event_types"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_webhook_details",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Shows details for a webhook, by ID.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks/{webhook_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "The ID of the webhook for which to list subscriptions.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "update_webhook",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Updates a webhook to replace webhook fields with new values. Supports only the replace operation. Pass a json_patch object with replace operation and path, which is /url for a URL or /event_types for events. The value is either the URL or a list of events.",
+  "method": "PATCH",
+  "path": "/v1/notifications/webhooks/{webhook_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "The ID of the webhook for which to list subscriptions.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "webhook_id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "delete_webhook",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Deletes a webhook, by ID.",
+  "method": "DELETE",
+  "path": "/v1/notifications/webhooks/{webhook_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "The ID of the webhook for which to list subscriptions.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_event_subscriptions_for_webhook",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Lists event subscriptions for a webhook, by ID.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks/{webhook_id}/event-types",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "The ID of the webhook for which to list subscriptions.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_webhook_lookups",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Lists webhook lookups.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks-lookup",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_webhook_lookup",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Creates a webhook lookup. A webhook lookup ties the API caller's REST API app to the subject account (or, if no subject is specified, to the API caller's account).",
+  "method": "POST",
+  "path": "/v1/notifications/webhooks-lookup",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_webhook_lookup_details",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Shows details for a webhook lookup, by ID.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks-lookup/{webhook_lookup_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "webhook_lookup_id": {
+     "type": "string",
+     "description": "The ID of the webhook lookup to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "webhook_lookup_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "delete_webhook_lookup",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Deletes a webhook lookup, by ID.",
+  "method": "DELETE",
+  "path": "/v1/notifications/webhooks-lookup/{webhook_lookup_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "webhook_lookup_id": {
+     "type": "string",
+     "description": "The ID of the webhook lookup to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "webhook_lookup_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "verify_webhook_signature",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Verifies a webhook signature.",
+  "method": "POST",
+  "path": "/v1/notifications/verify-webhook-signature",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "auth_algo": {
+     "type": "string",
+     "description": "The algorithm that PayPal uses to generate the signature and that you can use to verify the signature."
+    },
+    "cert_url": {
+     "type": "string",
+     "description": "The X.509 public key certificate. Download the certificate from this URL and use it to verify the signature."
+    },
+    "transmission_id": {
+     "type": "string",
+     "description": "The ID of the HTTP transmission. Contained in the PAYPAL-TRANSMISSION-ID header of the notification message."
+    },
+    "transmission_sig": {
+     "type": "string",
+     "description": "The PayPal-generated asymmetric signature. Appears in the PAYPAL-TRANSMISSION-SIG header of the notification message."
+    },
+    "transmission_time": {
+     "type": "string",
+     "description": "The date and time of the HTTP transmission, in Internet date and time format. Appears in the PAYPAL-TRANSMISSION-TIME header of the notification message."
+    },
+    "webhook_id": {
+     "type": "string",
+     "description": "The ID of the webhook as configured in your Developer Portal account."
+    },
+    "webhook_event": {
+     "type": "object",
+     "description": "A webhook event notification."
+    }
+   },
+   "required": [
+    "auth_algo",
+    "cert_url",
+    "transmission_id",
+    "transmission_sig",
+    "transmission_time",
+    "webhook_id",
+    "webhook_event"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_available_events",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Lists available events to which any webhook can subscribe. For a list of supported events, see Webhook event names.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks-event-types",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "list_event_notifications",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Lists webhooks event notifications. Use query parameters to filter the response.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks-events",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "page_size": {
+     "type": "integer",
+     "description": "The number of webhook event notifications to return in the response."
+    },
+    "start_time": {
+     "type": "string",
+     "description": "Filters the webhook event notifications in the response to those created on or after this date and time and on or before the end_time value."
+    },
+    "end_time": {
+     "type": "string",
+     "description": "Filters the webhook event notifications in the response to those created on or after the start_time and on or before this date and time."
+    },
+    "transaction_id": {
+     "type": "string",
+     "description": "Filters the response to a single transaction, by ID."
+    },
+    "event_type": {
+     "type": "string",
+     "description": "Filters the response to a single event."
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "show_event_notification_details",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Shows details for a webhooks event notification, by ID.",
+  "method": "GET",
+  "path": "/v1/notifications/webhooks-events/{event_id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "event_id": {
+     "type": "string",
+     "description": "The ID of the webhook event notification to resend.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "event_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "resend_event_notification",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Resends a webhook event notification, by ID. Any pending notifications are not resent.",
+  "method": "POST",
+  "path": "/v1/notifications/webhooks-events/{event_id}/resend",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "event_id": {
+     "type": "string",
+     "description": "The ID of the webhook event notification to resend.",
+     "must_come_from": "chat"
+    },
+    "webhook_ids": {
+     "type": "array",
+     "description": "An array of webhook account IDs.",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "event_id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "simulate_webhook_event",
+  "service": "paypal",
+  "category": "Webhooks Management",
+  "description": "Simulates a webhook event. In the JSON request body, specify a sample payload. You need to subscribe to the following webhook events for Pay upon Invoice: Event Trigger PAYMENT.CAPTURE.COMPLETED A payment capture completes. PAYMENT.CAPTURE.DENIED A payment capture is denied.",
+  "method": "POST",
+  "path": "/v1/notifications/simulate-event",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "The ID of the webhook. If omitted, the URL is required."
+    },
+    "url": {
+     "type": "string",
+     "description": "The URL for the webhook endpoint. If omitted, the webhook ID is required."
+    },
+    "event_type": {
+     "type": "string",
+     "description": "The event name. Specify one of the subscribed events. For each request, provide only one event."
+    },
+    "resource_version": {
+     "type": "string",
+     "description": "The identifier for event type ex: 1.0/2.0 etc."
+    }
+   },
+   "required": [
+    "event_type"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_web_experience_profiles",
+  "service": "paypal",
+  "category": "Payment Experience Web Profiles",
+  "description": "Lists the latest 20 web experience profiles for a merchant or subject. To show details for these or additional profiles, you can show web experience profile details by ID.",
+  "method": "GET",
+  "path": "/v1/payment-experience/web-profiles",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_web_experience_profile",
+  "service": "paypal",
+  "category": "Payment Experience Web Profiles",
+  "description": "Creates a web experience profile. In the JSON request body, specify the profile name and details.",
+  "method": "POST",
+  "path": "/v1/payment-experience/web-profiles",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The web experience profile name. Must be unique for a set of profiles for a merchant."
+    },
+    "temporary": {
+     "type": "boolean",
+     "description": "Indicates whether the profile persists for three hours or permanently. To persist the profile permanently, set to false."
+    },
+    "flow_config": {
+     "type": "object",
+     "description": "The flow configuration parameters."
+    },
+    "input_fields": {
+     "type": "object",
+     "description": "The input field customization parameters."
+    },
+    "presentation": {
+     "type": "object",
+     "description": "The style and presentation parameters."
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_web_experience_profile_details_by_id",
+  "service": "paypal",
+  "category": "Payment Experience Web Profiles",
+  "description": "Shows details for a web experience profile, by ID.",
+  "method": "GET",
+  "path": "/v1/payment-experience/web-profiles/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the profile to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "update_web_experience_profile",
+  "service": "paypal",
+  "category": "Payment Experience Web Profiles",
+  "description": "Updates a web experience profile, by ID. In the JSON request body, specify the profile details. If your request omits any profile parameters, any previously set values for those parameters are removed.",
+  "method": "PUT",
+  "path": "/v1/payment-experience/web-profiles/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the profile to delete.",
+     "must_come_from": "chat"
+    },
+    "name": {
+     "type": "string",
+     "description": "The web experience profile name. Must be unique for a set of profiles for a merchant."
+    },
+    "temporary": {
+     "type": "boolean",
+     "description": "Indicates whether the profile persists for three hours or permanently. To persist the profile permanently, set to false."
+    },
+    "flow_config": {
+     "type": "object",
+     "description": "The flow configuration parameters."
+    },
+    "input_fields": {
+     "type": "object",
+     "description": "The input field customization parameters."
+    },
+    "presentation": {
+     "type": "object",
+     "description": "The style and presentation parameters."
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "partially_update_web_experience_profile",
+  "service": "paypal",
+  "category": "Payment Experience Web Profiles",
+  "description": "Partially-updates a web experience profile, by ID. In the JSON request body, specify a patch object, the path of the profile location to update, and a new value.",
+  "method": "PATCH",
+  "path": "/v1/payment-experience/web-profiles/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the profile to delete.",
+     "must_come_from": "chat"
+    },
+    "changes": {
+     "type": "array",
+     "description": "List of JSON Patch changes",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "changes"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "delete_web_experience_profile",
+  "service": "paypal",
+  "category": "Payment Experience Web Profiles",
+  "description": "Deletes a web experience profile, by ID.",
+  "method": "DELETE",
+  "path": "/v1/payment-experience/web-profiles/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the profile to delete.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "add_tracking_information_for_multiple_paypal_transactions",
+  "service": "paypal",
+  "category": "Shipment Tracking",
+  "description": "Deprecation notice: Adding tracking details for an order through /v1/shipping/trackers-batch is deprecated as its a legacy way of integration. Use the new Orders v2 API to share tracking details with PayPal.",
+  "method": "POST",
+  "path": "/v1/shipping/trackers-batch",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "trackers": {
+     "type": "array",
+     "description": "An array of tracking information for shipments.",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_tracking_information",
+  "service": "paypal",
+  "category": "Shipment Tracking",
+  "description": "Lists tracking information that meet search criteria. The tracking ID is required but the tracking number is optional.",
+  "method": "GET",
+  "path": "/v1/shipping/trackers",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "transaction_id": {
+     "type": "string",
+     "description": "Filters the tracking information that appears in the response by a PayPal transaction ID."
+    },
+    "tracking_number": {
+     "type": "string",
+     "description": "Filters the tracking information that appears in the response by a tracking number."
+    },
+    "account_id": {
+     "type": "string",
+     "description": "Encrypted PayPal Account ID of the buyer or seller."
+    }
+   },
+   "required": [
+    "transaction_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "add_tracking_information_for_paypal_transaction",
+  "service": "paypal",
+  "category": "Shipment Tracking",
+  "description": "Adds tracking information for a PayPal transaction.",
+  "method": "POST",
+  "path": "/v1/shipping/trackers",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "trackers": {
+     "type": "array",
+     "description": "An array of tracking information for shipments.",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "show_tracking_information",
+  "service": "paypal",
+  "category": "Shipment Tracking",
+  "description": "Shows tracking information, by tracker ID, for a PayPal transaction.",
+  "method": "GET",
+  "path": "/v1/shipping/trackers/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the tracker in the transaction_id - tracking_number format.",
+     "must_come_from": "chat"
+    },
+    "account_id": {
+     "type": "string",
+     "description": "Encrypted PayPal Account ID of the buyer or seller."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "update_or_cancel_tracking_information_for_paypal_transaction",
+  "service": "paypal",
+  "category": "Shipment Tracking",
+  "description": "Updates or cancels the tracking information for a PayPal transaction, by ID. To cancel tracking information, call this method and set the status to CANCELLED. For more information, see Update or cancel tracking information .",
+  "method": "PUT",
+  "path": "/v1/shipping/trackers/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID of the tracker in the transaction_id - tracking_number format.",
+     "must_come_from": "chat"
+    },
+    "transaction_id": {
+     "type": "string",
+     "description": "The PayPal transaction ID."
+    },
+    "tracking_number": {
+     "type": "string",
+     "description": "The tracking number for the shipment. Carrier information, carrier is required if tracking_number is provided."
+    },
+    "tracking_number_type": {
+     "type": "string",
+     "description": "The type of tracking number.",
+     "enum": [
+      "CARRIER_PROVIDED",
+      "E2E_PARTNER_PROVIDED"
+     ]
+    },
+    "status": {
+     "type": "string",
+     "description": "The status of the item shipment. For allowed values, see Shipping Statuses .",
+     "enum": [
+      "CANCELLED",
+      "DELIVERED",
+      "LOCAL_PICKUP",
+      "ON_HOLD",
+      "SHIPPED",
+      "SHIPMENT_CREATED",
+      "DROPPED_OFF",
+      "IN_TRANSIT",
+      "RETURNED",
+      "LABEL_PRINTED",
+      "ERROR",
+      "UNCONFIRMED",
+      "PICKUP_FAILED",
+      "DELIVERY_DELAYED",
+      "DELIVERY_SCHEDULED",
+      "DELIVERY_FAILED",
+      "INRETURN",
+      "IN_PROCESS",
+      "NEW",
+      "VOID",
+      "PROCESSED",
+      "NOT_SHIPPED",
+      "COMPLETED"
+     ]
+    },
+    "shipment_date": {
+     "type": "string",
+     "description": "The date when the shipment occurred, in Internet date and time format."
+    },
+    "carrier": {
+     "type": "string",
+     "description": "The carrier for the shipment. Carrier information is required when tracking_number is provided."
+    },
+    "carrier_name_other": {
+     "type": "string",
+     "description": "The name of the carrier for the shipment. Provide this value only if the carrier parameter is OTHER."
+    },
+    "notify_buyer": {
+     "type": "boolean",
+     "description": "If true , sends an email notification to the buyer of the PayPal transaction. The email contains the tracking information that was uploaded through the API."
+    },
+    "last_updated_time": {
+     "type": "string",
+     "description": "The date and time when the tracking information was last updated, in Internet date and time format."
+    },
+    "shipment_direction": {
+     "type": "string",
+     "description": "To denote whether the shipment is sent forward to the receiver or returned back.",
+     "enum": [
+      "FORWARD",
+      "RETURN"
+     ]
+    },
+    "tracking_url": {
+     "type": "string",
+     "description": "Tracking Link of the shipment."
+    }
+   },
+   "required": [
+    "id",
+    "transaction_id",
+    "status"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "list_all_payment_tokens",
+  "service": "paypal",
+  "category": "Payment Method Tokens",
+  "description": "Returns all payment tokens for a customer.",
+  "method": "GET",
+  "path": "/v3/vault/payment-tokens",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string",
+     "description": "A unique identifier representing a specific customer in merchant's/partner's system or records."
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "A non-negative, non-zero integer indicating the maximum number of results to return at one time."
+    },
+    "page": {
+     "type": "integer",
+     "description": "A non-negative, non-zero integer representing the page of the results."
+    },
+    "total_required": {
+     "type": "boolean",
+     "description": "A boolean indicating total number of items (total_items) and pages (total_pages) are expected to be returned in the response."
+    }
+   },
+   "required": [
+    "customer_id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "create_payment_token_for_a_given_payment_source",
+  "service": "paypal",
+  "category": "Payment Method Tokens",
+  "description": "Creates a Payment Token from the given payment source and adds it to the Vault of the associated customer.",
+  "method": "POST",
+  "path": "/v3/vault/payment-tokens",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "customer": {
+     "type": "object",
+     "description": "This object defines a customer in your system. Use it to manage customer profiles, save payment methods and contact details."
+    },
+    "payment_source": {
+     "type": "object",
+     "description": "The payment method to vault with the instrument details."
+    }
+   },
+   "required": [
+    "payment_source"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "retrieve_a_payment_token",
+  "service": "paypal",
+  "category": "Payment Method Tokens",
+  "description": "Returns a readable representation of vaulted payment source associated with the payment token id.",
+  "method": "GET",
+  "path": "/v3/vault/payment-tokens/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "ID of the setup token.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "delete_payment_token",
+  "service": "paypal",
+  "category": "Payment Method Tokens",
+  "description": "Delete the payment token associated with the payment token id.",
+  "method": "DELETE",
+  "path": "/v3/vault/payment-tokens/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "ID of the setup token.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "create_a_setup_token",
+  "service": "paypal",
+  "category": "Payment Method Tokens",
+  "description": "Creates a Setup Token from the given payment source and adds it to the Vault of the associated customer.",
+  "method": "POST",
+  "path": "/v3/vault/setup-tokens",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "customer": {
+     "type": "object",
+     "description": "This object defines a customer in your system. Use it to manage customer profiles, save payment methods and contact details."
+    },
+    "payment_source": {
+     "type": "object",
+     "description": "The payment method to vault with the instrument details."
+    }
+   },
+   "required": [
+    "payment_source"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "retrieve_a_setup_token",
+  "service": "paypal",
+  "category": "Payment Method Tokens",
+  "description": "Returns a readable representation of temporarily vaulted payment source associated with the setup token id.",
+  "method": "GET",
+  "path": "/v3/vault/setup-tokens/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "ID of the setup token.",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ }
+]

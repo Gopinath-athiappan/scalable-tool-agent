@@ -1,0 +1,51 @@
+{
+  "invoices.create": {
+    "name": "create_invoice",
+    "description": "Create a new draft invoice for a customer, for a given amount. This is the first step when the user wants to bill someone or send them a new invoice. The draft is then sent with send_invoice.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "recipient_email": {"type": "string", "description": "Customer's email address. Never guess it.", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "must_come_from": "user"},
+        "amount": {"type": "number", "description": "Invoice total, exactly as the user gave it", "exclusiveMinimum": 0, "must_come_from": "user"},
+        "currency": {"type": "string", "description": "3-letter code of the currency the user gave, such as USD for $", "pattern": "^[A-Z]{3}$", "must_come_from": "user"},
+        "note": {"type": "string", "description": "Optional note to the customer"},
+        "send_now": {"type": "boolean", "description": "True only if the user asked to send the invoice, not just to create or draft it"}
+      },
+      "required": ["recipient_email", "amount", "currency"]
+    }
+  },
+  "invoices.send": {
+    "description": "Send an existing draft invoice to the customer, by invoice ID. For a new invoice, use create_invoice first.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "invoice_id": {"type": "string", "description": "ID returned by create_invoice or an invoice search", "must_come_from": "chat"}
+      },
+      "required": ["invoice_id"]
+    }
+  },
+  "disputes.list": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "buyer_id": {"type": "string", "description": "Only disputes from this customer, such as user_123", "must_come_from": "chat"},
+        "only_open": {"type": "boolean", "description": "True to leave out resolved disputes"}
+      },
+      "required": []
+    }
+  },
+  "balances.get": {
+    "description": "Show how much money is in the PayPal account now, in total and per currency."
+  },
+  "search.get": {
+    "description": "List transactions for a range of dates, with the totals for sales and refunds. Use it for sales volume, revenue and income.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "start_date": {"type": "string", "description": "First day, YYYY-MM-DD", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "end_date": {"type": "string", "description": "Last day, YYYY-MM-DD. At most 31 days in total", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+      },
+      "required": ["start_date", "end_date"]
+    }
+  }
+}
