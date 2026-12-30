@@ -1,0 +1,43 @@
+{
+  "invoices.create": {
+    "name": "create_invoice",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "recipient_email": {"type": "string", "description": "Customer's email address. Never guess it.", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "must_come_from": "user"},
+        "amount": {"type": "number", "description": "Invoice total", "exclusiveMinimum": 0},
+        "currency": {"type": "string", "description": "3-letter currency code, such as USD for $", "pattern": "^[A-Z]{3}$"},
+        "note": {"type": "string", "description": "Optional note to the customer"},
+        "send_now": {"type": "boolean", "description": "True if the user also asked to send the invoice"}
+      },
+      "required": ["recipient_email", "amount", "currency"]
+    }
+  },
+  "invoices.send": {
+    "input_schema": {
+      "type": "object",
+      "properties": {"invoice_id": {"type": "string", "description": "ID returned by create_invoice or an invoice search", "must_come_from": "chat"}},
+      "required": ["invoice_id"]
+    }
+  },
+  "disputes.list": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "buyer_id": {"type": "string", "description": "Only disputes from this customer, such as user_123", "must_come_from": "chat"},
+        "only_open": {"type": "boolean", "description": "True to leave out resolved disputes"}
+      },
+      "required": []
+    }
+  },
+  "search.get": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "start_date": {"type": "string", "description": "First day, YYYY-MM-DD", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "end_date": {"type": "string", "description": "Last day, YYYY-MM-DD. At most 31 days in total", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+      },
+      "required": ["start_date", "end_date"]
+    }
+  }
+}

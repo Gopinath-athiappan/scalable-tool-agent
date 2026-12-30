@@ -1,0 +1,7831 @@
+[
+ {
+  "name": "accounting_create_invoice",
+  "service": "accounting",
+  "category": "Invoice",
+  "description": "Create a new invoice in accounting.",
+  "method": "POST",
+  "path": "/accounting/invoice",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_list_invoice",
+  "service": "accounting",
+  "category": "Invoice",
+  "description": "List every invoice in accounting, newest first.",
+  "method": "GET",
+  "path": "/accounting/invoice",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_get_invoice",
+  "service": "accounting",
+  "category": "Invoice",
+  "description": "Show the details of one invoice in accounting.",
+  "method": "GET",
+  "path": "/accounting/invoice/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_update_invoice",
+  "service": "accounting",
+  "category": "Invoice",
+  "description": "Change an existing invoice in accounting.",
+  "method": "PATCH",
+  "path": "/accounting/invoice/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_delete_invoice",
+  "service": "accounting",
+  "category": "Invoice",
+  "description": "Remove a invoice from accounting.",
+  "method": "DELETE",
+  "path": "/accounting/invoice/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_search_invoice",
+  "service": "accounting",
+  "category": "Invoice",
+  "description": "Search accounting for a invoice by text or date.",
+  "method": "GET",
+  "path": "/accounting/invoice",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_export_invoice",
+  "service": "accounting",
+  "category": "Invoice",
+  "description": "Export invoice records from accounting to a file.",
+  "method": "GET",
+  "path": "/accounting/invoice",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_create_contact",
+  "service": "crm",
+  "category": "Contact",
+  "description": "Create a new contact in crm.",
+  "method": "POST",
+  "path": "/crm/contact",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_list_contact",
+  "service": "crm",
+  "category": "Contact",
+  "description": "List every contact in crm, newest first.",
+  "method": "GET",
+  "path": "/crm/contact",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_get_contact",
+  "service": "crm",
+  "category": "Contact",
+  "description": "Show the details of one contact in crm.",
+  "method": "GET",
+  "path": "/crm/contact/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_update_contact",
+  "service": "crm",
+  "category": "Contact",
+  "description": "Change an existing contact in crm.",
+  "method": "PATCH",
+  "path": "/crm/contact/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_delete_contact",
+  "service": "crm",
+  "category": "Contact",
+  "description": "Remove a contact from crm.",
+  "method": "DELETE",
+  "path": "/crm/contact/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_search_contact",
+  "service": "crm",
+  "category": "Contact",
+  "description": "Search crm for a contact by text or date.",
+  "method": "GET",
+  "path": "/crm/contact",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_export_contact",
+  "service": "crm",
+  "category": "Contact",
+  "description": "Export contact records from crm to a file.",
+  "method": "GET",
+  "path": "/crm/contact",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_create_ticket",
+  "service": "helpdesk",
+  "category": "Ticket",
+  "description": "Create a new ticket in helpdesk.",
+  "method": "POST",
+  "path": "/helpdesk/ticket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_list_ticket",
+  "service": "helpdesk",
+  "category": "Ticket",
+  "description": "List every ticket in helpdesk, newest first.",
+  "method": "GET",
+  "path": "/helpdesk/ticket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_get_ticket",
+  "service": "helpdesk",
+  "category": "Ticket",
+  "description": "Show the details of one ticket in helpdesk.",
+  "method": "GET",
+  "path": "/helpdesk/ticket/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_update_ticket",
+  "service": "helpdesk",
+  "category": "Ticket",
+  "description": "Change an existing ticket in helpdesk.",
+  "method": "PATCH",
+  "path": "/helpdesk/ticket/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_delete_ticket",
+  "service": "helpdesk",
+  "category": "Ticket",
+  "description": "Remove a ticket from helpdesk.",
+  "method": "DELETE",
+  "path": "/helpdesk/ticket/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_search_ticket",
+  "service": "helpdesk",
+  "category": "Ticket",
+  "description": "Search helpdesk for a ticket by text or date.",
+  "method": "GET",
+  "path": "/helpdesk/ticket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_export_ticket",
+  "service": "helpdesk",
+  "category": "Ticket",
+  "description": "Export ticket records from helpdesk to a file.",
+  "method": "GET",
+  "path": "/helpdesk/ticket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_create_event",
+  "service": "calendar",
+  "category": "Event",
+  "description": "Create a new event in calendar.",
+  "method": "POST",
+  "path": "/calendar/event",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_list_event",
+  "service": "calendar",
+  "category": "Event",
+  "description": "List every event in calendar, newest first.",
+  "method": "GET",
+  "path": "/calendar/event",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_get_event",
+  "service": "calendar",
+  "category": "Event",
+  "description": "Show the details of one event in calendar.",
+  "method": "GET",
+  "path": "/calendar/event/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_update_event",
+  "service": "calendar",
+  "category": "Event",
+  "description": "Change an existing event in calendar.",
+  "method": "PATCH",
+  "path": "/calendar/event/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_delete_event",
+  "service": "calendar",
+  "category": "Event",
+  "description": "Remove a event from calendar.",
+  "method": "DELETE",
+  "path": "/calendar/event/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_search_event",
+  "service": "calendar",
+  "category": "Event",
+  "description": "Search calendar for a event by text or date.",
+  "method": "GET",
+  "path": "/calendar/event",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_export_event",
+  "service": "calendar",
+  "category": "Event",
+  "description": "Export event records from calendar to a file.",
+  "method": "GET",
+  "path": "/calendar/event",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_create_employee",
+  "service": "hr",
+  "category": "Employee",
+  "description": "Create a new employee in hr.",
+  "method": "POST",
+  "path": "/hr/employee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_list_employee",
+  "service": "hr",
+  "category": "Employee",
+  "description": "List every employee in hr, newest first.",
+  "method": "GET",
+  "path": "/hr/employee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_get_employee",
+  "service": "hr",
+  "category": "Employee",
+  "description": "Show the details of one employee in hr.",
+  "method": "GET",
+  "path": "/hr/employee/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_update_employee",
+  "service": "hr",
+  "category": "Employee",
+  "description": "Change an existing employee in hr.",
+  "method": "PATCH",
+  "path": "/hr/employee/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_delete_employee",
+  "service": "hr",
+  "category": "Employee",
+  "description": "Remove a employee from hr.",
+  "method": "DELETE",
+  "path": "/hr/employee/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_search_employee",
+  "service": "hr",
+  "category": "Employee",
+  "description": "Search hr for a employee by text or date.",
+  "method": "GET",
+  "path": "/hr/employee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_export_employee",
+  "service": "hr",
+  "category": "Employee",
+  "description": "Export employee records from hr to a file.",
+  "method": "GET",
+  "path": "/hr/employee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_create_file",
+  "service": "storage",
+  "category": "File",
+  "description": "Create a new file in storage.",
+  "method": "POST",
+  "path": "/storage/file",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_list_file",
+  "service": "storage",
+  "category": "File",
+  "description": "List every file in storage, newest first.",
+  "method": "GET",
+  "path": "/storage/file",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_get_file",
+  "service": "storage",
+  "category": "File",
+  "description": "Show the details of one file in storage.",
+  "method": "GET",
+  "path": "/storage/file/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_update_file",
+  "service": "storage",
+  "category": "File",
+  "description": "Change an existing file in storage.",
+  "method": "PATCH",
+  "path": "/storage/file/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_delete_file",
+  "service": "storage",
+  "category": "File",
+  "description": "Remove a file from storage.",
+  "method": "DELETE",
+  "path": "/storage/file/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_search_file",
+  "service": "storage",
+  "category": "File",
+  "description": "Search storage for a file by text or date.",
+  "method": "GET",
+  "path": "/storage/file",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_export_file",
+  "service": "storage",
+  "category": "File",
+  "description": "Export file records from storage to a file.",
+  "method": "GET",
+  "path": "/storage/file",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_create_product",
+  "service": "inventory",
+  "category": "Product",
+  "description": "Create a new product in inventory.",
+  "method": "POST",
+  "path": "/inventory/product",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_list_product",
+  "service": "inventory",
+  "category": "Product",
+  "description": "List every product in inventory, newest first.",
+  "method": "GET",
+  "path": "/inventory/product",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_get_product",
+  "service": "inventory",
+  "category": "Product",
+  "description": "Show the details of one product in inventory.",
+  "method": "GET",
+  "path": "/inventory/product/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_update_product",
+  "service": "inventory",
+  "category": "Product",
+  "description": "Change an existing product in inventory.",
+  "method": "PATCH",
+  "path": "/inventory/product/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_delete_product",
+  "service": "inventory",
+  "category": "Product",
+  "description": "Remove a product from inventory.",
+  "method": "DELETE",
+  "path": "/inventory/product/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_search_product",
+  "service": "inventory",
+  "category": "Product",
+  "description": "Search inventory for a product by text or date.",
+  "method": "GET",
+  "path": "/inventory/product",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_export_product",
+  "service": "inventory",
+  "category": "Product",
+  "description": "Export product records from inventory to a file.",
+  "method": "GET",
+  "path": "/inventory/product",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_create_campaign",
+  "service": "marketing",
+  "category": "Campaign",
+  "description": "Create a new campaign in marketing.",
+  "method": "POST",
+  "path": "/marketing/campaign",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_list_campaign",
+  "service": "marketing",
+  "category": "Campaign",
+  "description": "List every campaign in marketing, newest first.",
+  "method": "GET",
+  "path": "/marketing/campaign",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_get_campaign",
+  "service": "marketing",
+  "category": "Campaign",
+  "description": "Show the details of one campaign in marketing.",
+  "method": "GET",
+  "path": "/marketing/campaign/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_update_campaign",
+  "service": "marketing",
+  "category": "Campaign",
+  "description": "Change an existing campaign in marketing.",
+  "method": "PATCH",
+  "path": "/marketing/campaign/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_delete_campaign",
+  "service": "marketing",
+  "category": "Campaign",
+  "description": "Remove a campaign from marketing.",
+  "method": "DELETE",
+  "path": "/marketing/campaign/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_search_campaign",
+  "service": "marketing",
+  "category": "Campaign",
+  "description": "Search marketing for a campaign by text or date.",
+  "method": "GET",
+  "path": "/marketing/campaign",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_export_campaign",
+  "service": "marketing",
+  "category": "Campaign",
+  "description": "Export campaign records from marketing to a file.",
+  "method": "GET",
+  "path": "/marketing/campaign",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_create_channel",
+  "service": "messaging",
+  "category": "Channel",
+  "description": "Create a new channel in messaging.",
+  "method": "POST",
+  "path": "/messaging/channel",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_list_channel",
+  "service": "messaging",
+  "category": "Channel",
+  "description": "List every channel in messaging, newest first.",
+  "method": "GET",
+  "path": "/messaging/channel",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_get_channel",
+  "service": "messaging",
+  "category": "Channel",
+  "description": "Show the details of one channel in messaging.",
+  "method": "GET",
+  "path": "/messaging/channel/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_update_channel",
+  "service": "messaging",
+  "category": "Channel",
+  "description": "Change an existing channel in messaging.",
+  "method": "PATCH",
+  "path": "/messaging/channel/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_delete_channel",
+  "service": "messaging",
+  "category": "Channel",
+  "description": "Remove a channel from messaging.",
+  "method": "DELETE",
+  "path": "/messaging/channel/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_search_channel",
+  "service": "messaging",
+  "category": "Channel",
+  "description": "Search messaging for a channel by text or date.",
+  "method": "GET",
+  "path": "/messaging/channel",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_export_channel",
+  "service": "messaging",
+  "category": "Channel",
+  "description": "Export channel records from messaging to a file.",
+  "method": "GET",
+  "path": "/messaging/channel",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_create_bill",
+  "service": "accounting",
+  "category": "Bill",
+  "description": "Create a new bill in accounting.",
+  "method": "POST",
+  "path": "/accounting/bill",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_list_bill",
+  "service": "accounting",
+  "category": "Bill",
+  "description": "List every bill in accounting, newest first.",
+  "method": "GET",
+  "path": "/accounting/bill",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_get_bill",
+  "service": "accounting",
+  "category": "Bill",
+  "description": "Show the details of one bill in accounting.",
+  "method": "GET",
+  "path": "/accounting/bill/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_update_bill",
+  "service": "accounting",
+  "category": "Bill",
+  "description": "Change an existing bill in accounting.",
+  "method": "PATCH",
+  "path": "/accounting/bill/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_delete_bill",
+  "service": "accounting",
+  "category": "Bill",
+  "description": "Remove a bill from accounting.",
+  "method": "DELETE",
+  "path": "/accounting/bill/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_search_bill",
+  "service": "accounting",
+  "category": "Bill",
+  "description": "Search accounting for a bill by text or date.",
+  "method": "GET",
+  "path": "/accounting/bill",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_export_bill",
+  "service": "accounting",
+  "category": "Bill",
+  "description": "Export bill records from accounting to a file.",
+  "method": "GET",
+  "path": "/accounting/bill",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_create_company",
+  "service": "crm",
+  "category": "Company",
+  "description": "Create a new company in crm.",
+  "method": "POST",
+  "path": "/crm/company",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_list_company",
+  "service": "crm",
+  "category": "Company",
+  "description": "List every company in crm, newest first.",
+  "method": "GET",
+  "path": "/crm/company",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_get_company",
+  "service": "crm",
+  "category": "Company",
+  "description": "Show the details of one company in crm.",
+  "method": "GET",
+  "path": "/crm/company/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_update_company",
+  "service": "crm",
+  "category": "Company",
+  "description": "Change an existing company in crm.",
+  "method": "PATCH",
+  "path": "/crm/company/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_delete_company",
+  "service": "crm",
+  "category": "Company",
+  "description": "Remove a company from crm.",
+  "method": "DELETE",
+  "path": "/crm/company/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_search_company",
+  "service": "crm",
+  "category": "Company",
+  "description": "Search crm for a company by text or date.",
+  "method": "GET",
+  "path": "/crm/company",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_export_company",
+  "service": "crm",
+  "category": "Company",
+  "description": "Export company records from crm to a file.",
+  "method": "GET",
+  "path": "/crm/company",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_create_agent",
+  "service": "helpdesk",
+  "category": "Agent",
+  "description": "Create a new agent in helpdesk.",
+  "method": "POST",
+  "path": "/helpdesk/agent",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_list_agent",
+  "service": "helpdesk",
+  "category": "Agent",
+  "description": "List every agent in helpdesk, newest first.",
+  "method": "GET",
+  "path": "/helpdesk/agent",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_get_agent",
+  "service": "helpdesk",
+  "category": "Agent",
+  "description": "Show the details of one agent in helpdesk.",
+  "method": "GET",
+  "path": "/helpdesk/agent/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_update_agent",
+  "service": "helpdesk",
+  "category": "Agent",
+  "description": "Change an existing agent in helpdesk.",
+  "method": "PATCH",
+  "path": "/helpdesk/agent/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_delete_agent",
+  "service": "helpdesk",
+  "category": "Agent",
+  "description": "Remove a agent from helpdesk.",
+  "method": "DELETE",
+  "path": "/helpdesk/agent/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_search_agent",
+  "service": "helpdesk",
+  "category": "Agent",
+  "description": "Search helpdesk for a agent by text or date.",
+  "method": "GET",
+  "path": "/helpdesk/agent",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_export_agent",
+  "service": "helpdesk",
+  "category": "Agent",
+  "description": "Export agent records from helpdesk to a file.",
+  "method": "GET",
+  "path": "/helpdesk/agent",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_create_meeting_room",
+  "service": "calendar",
+  "category": "Meeting room",
+  "description": "Create a new meeting room in calendar.",
+  "method": "POST",
+  "path": "/calendar/meeting_room",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_list_meeting_room",
+  "service": "calendar",
+  "category": "Meeting room",
+  "description": "List every meeting room in calendar, newest first.",
+  "method": "GET",
+  "path": "/calendar/meeting_room",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_get_meeting_room",
+  "service": "calendar",
+  "category": "Meeting room",
+  "description": "Show the details of one meeting room in calendar.",
+  "method": "GET",
+  "path": "/calendar/meeting_room/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_update_meeting_room",
+  "service": "calendar",
+  "category": "Meeting room",
+  "description": "Change an existing meeting room in calendar.",
+  "method": "PATCH",
+  "path": "/calendar/meeting_room/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_delete_meeting_room",
+  "service": "calendar",
+  "category": "Meeting room",
+  "description": "Remove a meeting room from calendar.",
+  "method": "DELETE",
+  "path": "/calendar/meeting_room/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_search_meeting_room",
+  "service": "calendar",
+  "category": "Meeting room",
+  "description": "Search calendar for a meeting room by text or date.",
+  "method": "GET",
+  "path": "/calendar/meeting_room",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_export_meeting_room",
+  "service": "calendar",
+  "category": "Meeting room",
+  "description": "Export meeting room records from calendar to a file.",
+  "method": "GET",
+  "path": "/calendar/meeting_room",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_create_leave_request",
+  "service": "hr",
+  "category": "Leave request",
+  "description": "Create a new leave request in hr.",
+  "method": "POST",
+  "path": "/hr/leave_request",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_list_leave_request",
+  "service": "hr",
+  "category": "Leave request",
+  "description": "List every leave request in hr, newest first.",
+  "method": "GET",
+  "path": "/hr/leave_request",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_get_leave_request",
+  "service": "hr",
+  "category": "Leave request",
+  "description": "Show the details of one leave request in hr.",
+  "method": "GET",
+  "path": "/hr/leave_request/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_update_leave_request",
+  "service": "hr",
+  "category": "Leave request",
+  "description": "Change an existing leave request in hr.",
+  "method": "PATCH",
+  "path": "/hr/leave_request/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_delete_leave_request",
+  "service": "hr",
+  "category": "Leave request",
+  "description": "Remove a leave request from hr.",
+  "method": "DELETE",
+  "path": "/hr/leave_request/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_search_leave_request",
+  "service": "hr",
+  "category": "Leave request",
+  "description": "Search hr for a leave request by text or date.",
+  "method": "GET",
+  "path": "/hr/leave_request",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_export_leave_request",
+  "service": "hr",
+  "category": "Leave request",
+  "description": "Export leave request records from hr to a file.",
+  "method": "GET",
+  "path": "/hr/leave_request",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_create_folder",
+  "service": "storage",
+  "category": "Folder",
+  "description": "Create a new folder in storage.",
+  "method": "POST",
+  "path": "/storage/folder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_list_folder",
+  "service": "storage",
+  "category": "Folder",
+  "description": "List every folder in storage, newest first.",
+  "method": "GET",
+  "path": "/storage/folder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_get_folder",
+  "service": "storage",
+  "category": "Folder",
+  "description": "Show the details of one folder in storage.",
+  "method": "GET",
+  "path": "/storage/folder/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_update_folder",
+  "service": "storage",
+  "category": "Folder",
+  "description": "Change an existing folder in storage.",
+  "method": "PATCH",
+  "path": "/storage/folder/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_delete_folder",
+  "service": "storage",
+  "category": "Folder",
+  "description": "Remove a folder from storage.",
+  "method": "DELETE",
+  "path": "/storage/folder/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_search_folder",
+  "service": "storage",
+  "category": "Folder",
+  "description": "Search storage for a folder by text or date.",
+  "method": "GET",
+  "path": "/storage/folder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_export_folder",
+  "service": "storage",
+  "category": "Folder",
+  "description": "Export folder records from storage to a file.",
+  "method": "GET",
+  "path": "/storage/folder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_create_warehouse",
+  "service": "inventory",
+  "category": "Warehouse",
+  "description": "Create a new warehouse in inventory.",
+  "method": "POST",
+  "path": "/inventory/warehouse",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_list_warehouse",
+  "service": "inventory",
+  "category": "Warehouse",
+  "description": "List every warehouse in inventory, newest first.",
+  "method": "GET",
+  "path": "/inventory/warehouse",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_get_warehouse",
+  "service": "inventory",
+  "category": "Warehouse",
+  "description": "Show the details of one warehouse in inventory.",
+  "method": "GET",
+  "path": "/inventory/warehouse/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_update_warehouse",
+  "service": "inventory",
+  "category": "Warehouse",
+  "description": "Change an existing warehouse in inventory.",
+  "method": "PATCH",
+  "path": "/inventory/warehouse/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_delete_warehouse",
+  "service": "inventory",
+  "category": "Warehouse",
+  "description": "Remove a warehouse from inventory.",
+  "method": "DELETE",
+  "path": "/inventory/warehouse/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_search_warehouse",
+  "service": "inventory",
+  "category": "Warehouse",
+  "description": "Search inventory for a warehouse by text or date.",
+  "method": "GET",
+  "path": "/inventory/warehouse",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_export_warehouse",
+  "service": "inventory",
+  "category": "Warehouse",
+  "description": "Export warehouse records from inventory to a file.",
+  "method": "GET",
+  "path": "/inventory/warehouse",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_create_email_template",
+  "service": "marketing",
+  "category": "Email template",
+  "description": "Create a new email template in marketing.",
+  "method": "POST",
+  "path": "/marketing/email_template",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_list_email_template",
+  "service": "marketing",
+  "category": "Email template",
+  "description": "List every email template in marketing, newest first.",
+  "method": "GET",
+  "path": "/marketing/email_template",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_get_email_template",
+  "service": "marketing",
+  "category": "Email template",
+  "description": "Show the details of one email template in marketing.",
+  "method": "GET",
+  "path": "/marketing/email_template/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_update_email_template",
+  "service": "marketing",
+  "category": "Email template",
+  "description": "Change an existing email template in marketing.",
+  "method": "PATCH",
+  "path": "/marketing/email_template/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_delete_email_template",
+  "service": "marketing",
+  "category": "Email template",
+  "description": "Remove a email template from marketing.",
+  "method": "DELETE",
+  "path": "/marketing/email_template/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_search_email_template",
+  "service": "marketing",
+  "category": "Email template",
+  "description": "Search marketing for a email template by text or date.",
+  "method": "GET",
+  "path": "/marketing/email_template",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_export_email_template",
+  "service": "marketing",
+  "category": "Email template",
+  "description": "Export email template records from marketing to a file.",
+  "method": "GET",
+  "path": "/marketing/email_template",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_create_message",
+  "service": "messaging",
+  "category": "Message",
+  "description": "Create a new message in messaging.",
+  "method": "POST",
+  "path": "/messaging/message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_list_message",
+  "service": "messaging",
+  "category": "Message",
+  "description": "List every message in messaging, newest first.",
+  "method": "GET",
+  "path": "/messaging/message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_get_message",
+  "service": "messaging",
+  "category": "Message",
+  "description": "Show the details of one message in messaging.",
+  "method": "GET",
+  "path": "/messaging/message/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_update_message",
+  "service": "messaging",
+  "category": "Message",
+  "description": "Change an existing message in messaging.",
+  "method": "PATCH",
+  "path": "/messaging/message/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_delete_message",
+  "service": "messaging",
+  "category": "Message",
+  "description": "Remove a message from messaging.",
+  "method": "DELETE",
+  "path": "/messaging/message/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_search_message",
+  "service": "messaging",
+  "category": "Message",
+  "description": "Search messaging for a message by text or date.",
+  "method": "GET",
+  "path": "/messaging/message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_export_message",
+  "service": "messaging",
+  "category": "Message",
+  "description": "Export message records from messaging to a file.",
+  "method": "GET",
+  "path": "/messaging/message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_create_expense",
+  "service": "accounting",
+  "category": "Expense",
+  "description": "Create a new expense in accounting.",
+  "method": "POST",
+  "path": "/accounting/expense",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_list_expense",
+  "service": "accounting",
+  "category": "Expense",
+  "description": "List every expense in accounting, newest first.",
+  "method": "GET",
+  "path": "/accounting/expense",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_get_expense",
+  "service": "accounting",
+  "category": "Expense",
+  "description": "Show the details of one expense in accounting.",
+  "method": "GET",
+  "path": "/accounting/expense/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_update_expense",
+  "service": "accounting",
+  "category": "Expense",
+  "description": "Change an existing expense in accounting.",
+  "method": "PATCH",
+  "path": "/accounting/expense/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_delete_expense",
+  "service": "accounting",
+  "category": "Expense",
+  "description": "Remove a expense from accounting.",
+  "method": "DELETE",
+  "path": "/accounting/expense/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_search_expense",
+  "service": "accounting",
+  "category": "Expense",
+  "description": "Search accounting for a expense by text or date.",
+  "method": "GET",
+  "path": "/accounting/expense",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_export_expense",
+  "service": "accounting",
+  "category": "Expense",
+  "description": "Export expense records from accounting to a file.",
+  "method": "GET",
+  "path": "/accounting/expense",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_create_deal",
+  "service": "crm",
+  "category": "Deal",
+  "description": "Create a new deal in crm.",
+  "method": "POST",
+  "path": "/crm/deal",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_list_deal",
+  "service": "crm",
+  "category": "Deal",
+  "description": "List every deal in crm, newest first.",
+  "method": "GET",
+  "path": "/crm/deal",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_get_deal",
+  "service": "crm",
+  "category": "Deal",
+  "description": "Show the details of one deal in crm.",
+  "method": "GET",
+  "path": "/crm/deal/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_update_deal",
+  "service": "crm",
+  "category": "Deal",
+  "description": "Change an existing deal in crm.",
+  "method": "PATCH",
+  "path": "/crm/deal/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_delete_deal",
+  "service": "crm",
+  "category": "Deal",
+  "description": "Remove a deal from crm.",
+  "method": "DELETE",
+  "path": "/crm/deal/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_search_deal",
+  "service": "crm",
+  "category": "Deal",
+  "description": "Search crm for a deal by text or date.",
+  "method": "GET",
+  "path": "/crm/deal",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_export_deal",
+  "service": "crm",
+  "category": "Deal",
+  "description": "Export deal records from crm to a file.",
+  "method": "GET",
+  "path": "/crm/deal",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_create_macro",
+  "service": "helpdesk",
+  "category": "Macro",
+  "description": "Create a new macro in helpdesk.",
+  "method": "POST",
+  "path": "/helpdesk/macro",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_list_macro",
+  "service": "helpdesk",
+  "category": "Macro",
+  "description": "List every macro in helpdesk, newest first.",
+  "method": "GET",
+  "path": "/helpdesk/macro",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_get_macro",
+  "service": "helpdesk",
+  "category": "Macro",
+  "description": "Show the details of one macro in helpdesk.",
+  "method": "GET",
+  "path": "/helpdesk/macro/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_update_macro",
+  "service": "helpdesk",
+  "category": "Macro",
+  "description": "Change an existing macro in helpdesk.",
+  "method": "PATCH",
+  "path": "/helpdesk/macro/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_delete_macro",
+  "service": "helpdesk",
+  "category": "Macro",
+  "description": "Remove a macro from helpdesk.",
+  "method": "DELETE",
+  "path": "/helpdesk/macro/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_search_macro",
+  "service": "helpdesk",
+  "category": "Macro",
+  "description": "Search helpdesk for a macro by text or date.",
+  "method": "GET",
+  "path": "/helpdesk/macro",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_export_macro",
+  "service": "helpdesk",
+  "category": "Macro",
+  "description": "Export macro records from helpdesk to a file.",
+  "method": "GET",
+  "path": "/helpdesk/macro",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_create_reminder",
+  "service": "calendar",
+  "category": "Reminder",
+  "description": "Create a new reminder in calendar.",
+  "method": "POST",
+  "path": "/calendar/reminder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_list_reminder",
+  "service": "calendar",
+  "category": "Reminder",
+  "description": "List every reminder in calendar, newest first.",
+  "method": "GET",
+  "path": "/calendar/reminder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_get_reminder",
+  "service": "calendar",
+  "category": "Reminder",
+  "description": "Show the details of one reminder in calendar.",
+  "method": "GET",
+  "path": "/calendar/reminder/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_update_reminder",
+  "service": "calendar",
+  "category": "Reminder",
+  "description": "Change an existing reminder in calendar.",
+  "method": "PATCH",
+  "path": "/calendar/reminder/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_delete_reminder",
+  "service": "calendar",
+  "category": "Reminder",
+  "description": "Remove a reminder from calendar.",
+  "method": "DELETE",
+  "path": "/calendar/reminder/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_search_reminder",
+  "service": "calendar",
+  "category": "Reminder",
+  "description": "Search calendar for a reminder by text or date.",
+  "method": "GET",
+  "path": "/calendar/reminder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_export_reminder",
+  "service": "calendar",
+  "category": "Reminder",
+  "description": "Export reminder records from calendar to a file.",
+  "method": "GET",
+  "path": "/calendar/reminder",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_create_payslip",
+  "service": "hr",
+  "category": "Payslip",
+  "description": "Create a new payslip in hr.",
+  "method": "POST",
+  "path": "/hr/payslip",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_list_payslip",
+  "service": "hr",
+  "category": "Payslip",
+  "description": "List every payslip in hr, newest first.",
+  "method": "GET",
+  "path": "/hr/payslip",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_get_payslip",
+  "service": "hr",
+  "category": "Payslip",
+  "description": "Show the details of one payslip in hr.",
+  "method": "GET",
+  "path": "/hr/payslip/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_update_payslip",
+  "service": "hr",
+  "category": "Payslip",
+  "description": "Change an existing payslip in hr.",
+  "method": "PATCH",
+  "path": "/hr/payslip/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_delete_payslip",
+  "service": "hr",
+  "category": "Payslip",
+  "description": "Remove a payslip from hr.",
+  "method": "DELETE",
+  "path": "/hr/payslip/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_search_payslip",
+  "service": "hr",
+  "category": "Payslip",
+  "description": "Search hr for a payslip by text or date.",
+  "method": "GET",
+  "path": "/hr/payslip",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_export_payslip",
+  "service": "hr",
+  "category": "Payslip",
+  "description": "Export payslip records from hr to a file.",
+  "method": "GET",
+  "path": "/hr/payslip",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_create_share_link",
+  "service": "storage",
+  "category": "Share link",
+  "description": "Create a new share link in storage.",
+  "method": "POST",
+  "path": "/storage/share_link",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_list_share_link",
+  "service": "storage",
+  "category": "Share link",
+  "description": "List every share link in storage, newest first.",
+  "method": "GET",
+  "path": "/storage/share_link",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_get_share_link",
+  "service": "storage",
+  "category": "Share link",
+  "description": "Show the details of one share link in storage.",
+  "method": "GET",
+  "path": "/storage/share_link/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_update_share_link",
+  "service": "storage",
+  "category": "Share link",
+  "description": "Change an existing share link in storage.",
+  "method": "PATCH",
+  "path": "/storage/share_link/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_delete_share_link",
+  "service": "storage",
+  "category": "Share link",
+  "description": "Remove a share link from storage.",
+  "method": "DELETE",
+  "path": "/storage/share_link/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_search_share_link",
+  "service": "storage",
+  "category": "Share link",
+  "description": "Search storage for a share link by text or date.",
+  "method": "GET",
+  "path": "/storage/share_link",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_export_share_link",
+  "service": "storage",
+  "category": "Share link",
+  "description": "Export share link records from storage to a file.",
+  "method": "GET",
+  "path": "/storage/share_link",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_create_stock_level",
+  "service": "inventory",
+  "category": "Stock level",
+  "description": "Create a new stock level in inventory.",
+  "method": "POST",
+  "path": "/inventory/stock_level",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_list_stock_level",
+  "service": "inventory",
+  "category": "Stock level",
+  "description": "List every stock level in inventory, newest first.",
+  "method": "GET",
+  "path": "/inventory/stock_level",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_get_stock_level",
+  "service": "inventory",
+  "category": "Stock level",
+  "description": "Show the details of one stock level in inventory.",
+  "method": "GET",
+  "path": "/inventory/stock_level/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_update_stock_level",
+  "service": "inventory",
+  "category": "Stock level",
+  "description": "Change an existing stock level in inventory.",
+  "method": "PATCH",
+  "path": "/inventory/stock_level/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_delete_stock_level",
+  "service": "inventory",
+  "category": "Stock level",
+  "description": "Remove a stock level from inventory.",
+  "method": "DELETE",
+  "path": "/inventory/stock_level/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_search_stock_level",
+  "service": "inventory",
+  "category": "Stock level",
+  "description": "Search inventory for a stock level by text or date.",
+  "method": "GET",
+  "path": "/inventory/stock_level",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_export_stock_level",
+  "service": "inventory",
+  "category": "Stock level",
+  "description": "Export stock level records from inventory to a file.",
+  "method": "GET",
+  "path": "/inventory/stock_level",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_create_audience",
+  "service": "marketing",
+  "category": "Audience",
+  "description": "Create a new audience in marketing.",
+  "method": "POST",
+  "path": "/marketing/audience",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_list_audience",
+  "service": "marketing",
+  "category": "Audience",
+  "description": "List every audience in marketing, newest first.",
+  "method": "GET",
+  "path": "/marketing/audience",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_get_audience",
+  "service": "marketing",
+  "category": "Audience",
+  "description": "Show the details of one audience in marketing.",
+  "method": "GET",
+  "path": "/marketing/audience/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_update_audience",
+  "service": "marketing",
+  "category": "Audience",
+  "description": "Change an existing audience in marketing.",
+  "method": "PATCH",
+  "path": "/marketing/audience/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_delete_audience",
+  "service": "marketing",
+  "category": "Audience",
+  "description": "Remove a audience from marketing.",
+  "method": "DELETE",
+  "path": "/marketing/audience/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_search_audience",
+  "service": "marketing",
+  "category": "Audience",
+  "description": "Search marketing for a audience by text or date.",
+  "method": "GET",
+  "path": "/marketing/audience",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_export_audience",
+  "service": "marketing",
+  "category": "Audience",
+  "description": "Export audience records from marketing to a file.",
+  "method": "GET",
+  "path": "/marketing/audience",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_create_thread",
+  "service": "messaging",
+  "category": "Thread",
+  "description": "Create a new thread in messaging.",
+  "method": "POST",
+  "path": "/messaging/thread",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_list_thread",
+  "service": "messaging",
+  "category": "Thread",
+  "description": "List every thread in messaging, newest first.",
+  "method": "GET",
+  "path": "/messaging/thread",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_get_thread",
+  "service": "messaging",
+  "category": "Thread",
+  "description": "Show the details of one thread in messaging.",
+  "method": "GET",
+  "path": "/messaging/thread/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_update_thread",
+  "service": "messaging",
+  "category": "Thread",
+  "description": "Change an existing thread in messaging.",
+  "method": "PATCH",
+  "path": "/messaging/thread/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_delete_thread",
+  "service": "messaging",
+  "category": "Thread",
+  "description": "Remove a thread from messaging.",
+  "method": "DELETE",
+  "path": "/messaging/thread/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_search_thread",
+  "service": "messaging",
+  "category": "Thread",
+  "description": "Search messaging for a thread by text or date.",
+  "method": "GET",
+  "path": "/messaging/thread",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_export_thread",
+  "service": "messaging",
+  "category": "Thread",
+  "description": "Export thread records from messaging to a file.",
+  "method": "GET",
+  "path": "/messaging/thread",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_create_refund",
+  "service": "accounting",
+  "category": "Refund",
+  "description": "Create a new refund in accounting.",
+  "method": "POST",
+  "path": "/accounting/refund",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_list_refund",
+  "service": "accounting",
+  "category": "Refund",
+  "description": "List every refund in accounting, newest first.",
+  "method": "GET",
+  "path": "/accounting/refund",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_get_refund",
+  "service": "accounting",
+  "category": "Refund",
+  "description": "Show the details of one refund in accounting.",
+  "method": "GET",
+  "path": "/accounting/refund/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_update_refund",
+  "service": "accounting",
+  "category": "Refund",
+  "description": "Change an existing refund in accounting.",
+  "method": "PATCH",
+  "path": "/accounting/refund/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_delete_refund",
+  "service": "accounting",
+  "category": "Refund",
+  "description": "Remove a refund from accounting.",
+  "method": "DELETE",
+  "path": "/accounting/refund/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_search_refund",
+  "service": "accounting",
+  "category": "Refund",
+  "description": "Search accounting for a refund by text or date.",
+  "method": "GET",
+  "path": "/accounting/refund",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_export_refund",
+  "service": "accounting",
+  "category": "Refund",
+  "description": "Export refund records from accounting to a file.",
+  "method": "GET",
+  "path": "/accounting/refund",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_create_lead",
+  "service": "crm",
+  "category": "Lead",
+  "description": "Create a new lead in crm.",
+  "method": "POST",
+  "path": "/crm/lead",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_list_lead",
+  "service": "crm",
+  "category": "Lead",
+  "description": "List every lead in crm, newest first.",
+  "method": "GET",
+  "path": "/crm/lead",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_get_lead",
+  "service": "crm",
+  "category": "Lead",
+  "description": "Show the details of one lead in crm.",
+  "method": "GET",
+  "path": "/crm/lead/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_update_lead",
+  "service": "crm",
+  "category": "Lead",
+  "description": "Change an existing lead in crm.",
+  "method": "PATCH",
+  "path": "/crm/lead/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_delete_lead",
+  "service": "crm",
+  "category": "Lead",
+  "description": "Remove a lead from crm.",
+  "method": "DELETE",
+  "path": "/crm/lead/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_search_lead",
+  "service": "crm",
+  "category": "Lead",
+  "description": "Search crm for a lead by text or date.",
+  "method": "GET",
+  "path": "/crm/lead",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_export_lead",
+  "service": "crm",
+  "category": "Lead",
+  "description": "Export lead records from crm to a file.",
+  "method": "GET",
+  "path": "/crm/lead",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_create_queue",
+  "service": "helpdesk",
+  "category": "Queue",
+  "description": "Create a new queue in helpdesk.",
+  "method": "POST",
+  "path": "/helpdesk/queue",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_list_queue",
+  "service": "helpdesk",
+  "category": "Queue",
+  "description": "List every queue in helpdesk, newest first.",
+  "method": "GET",
+  "path": "/helpdesk/queue",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_get_queue",
+  "service": "helpdesk",
+  "category": "Queue",
+  "description": "Show the details of one queue in helpdesk.",
+  "method": "GET",
+  "path": "/helpdesk/queue/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_update_queue",
+  "service": "helpdesk",
+  "category": "Queue",
+  "description": "Change an existing queue in helpdesk.",
+  "method": "PATCH",
+  "path": "/helpdesk/queue/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_delete_queue",
+  "service": "helpdesk",
+  "category": "Queue",
+  "description": "Remove a queue from helpdesk.",
+  "method": "DELETE",
+  "path": "/helpdesk/queue/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_search_queue",
+  "service": "helpdesk",
+  "category": "Queue",
+  "description": "Search helpdesk for a queue by text or date.",
+  "method": "GET",
+  "path": "/helpdesk/queue",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_export_queue",
+  "service": "helpdesk",
+  "category": "Queue",
+  "description": "Export queue records from helpdesk to a file.",
+  "method": "GET",
+  "path": "/helpdesk/queue",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_create_attendee",
+  "service": "calendar",
+  "category": "Attendee",
+  "description": "Create a new attendee in calendar.",
+  "method": "POST",
+  "path": "/calendar/attendee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_list_attendee",
+  "service": "calendar",
+  "category": "Attendee",
+  "description": "List every attendee in calendar, newest first.",
+  "method": "GET",
+  "path": "/calendar/attendee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_get_attendee",
+  "service": "calendar",
+  "category": "Attendee",
+  "description": "Show the details of one attendee in calendar.",
+  "method": "GET",
+  "path": "/calendar/attendee/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_update_attendee",
+  "service": "calendar",
+  "category": "Attendee",
+  "description": "Change an existing attendee in calendar.",
+  "method": "PATCH",
+  "path": "/calendar/attendee/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_delete_attendee",
+  "service": "calendar",
+  "category": "Attendee",
+  "description": "Remove a attendee from calendar.",
+  "method": "DELETE",
+  "path": "/calendar/attendee/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_search_attendee",
+  "service": "calendar",
+  "category": "Attendee",
+  "description": "Search calendar for a attendee by text or date.",
+  "method": "GET",
+  "path": "/calendar/attendee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_export_attendee",
+  "service": "calendar",
+  "category": "Attendee",
+  "description": "Export attendee records from calendar to a file.",
+  "method": "GET",
+  "path": "/calendar/attendee",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_create_job_opening",
+  "service": "hr",
+  "category": "Job opening",
+  "description": "Create a new job opening in hr.",
+  "method": "POST",
+  "path": "/hr/job_opening",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_list_job_opening",
+  "service": "hr",
+  "category": "Job opening",
+  "description": "List every job opening in hr, newest first.",
+  "method": "GET",
+  "path": "/hr/job_opening",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_get_job_opening",
+  "service": "hr",
+  "category": "Job opening",
+  "description": "Show the details of one job opening in hr.",
+  "method": "GET",
+  "path": "/hr/job_opening/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_update_job_opening",
+  "service": "hr",
+  "category": "Job opening",
+  "description": "Change an existing job opening in hr.",
+  "method": "PATCH",
+  "path": "/hr/job_opening/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_delete_job_opening",
+  "service": "hr",
+  "category": "Job opening",
+  "description": "Remove a job opening from hr.",
+  "method": "DELETE",
+  "path": "/hr/job_opening/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_search_job_opening",
+  "service": "hr",
+  "category": "Job opening",
+  "description": "Search hr for a job opening by text or date.",
+  "method": "GET",
+  "path": "/hr/job_opening",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_export_job_opening",
+  "service": "hr",
+  "category": "Job opening",
+  "description": "Export job opening records from hr to a file.",
+  "method": "GET",
+  "path": "/hr/job_opening",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_create_version",
+  "service": "storage",
+  "category": "Version",
+  "description": "Create a new version in storage.",
+  "method": "POST",
+  "path": "/storage/version",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_list_version",
+  "service": "storage",
+  "category": "Version",
+  "description": "List every version in storage, newest first.",
+  "method": "GET",
+  "path": "/storage/version",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_get_version",
+  "service": "storage",
+  "category": "Version",
+  "description": "Show the details of one version in storage.",
+  "method": "GET",
+  "path": "/storage/version/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_update_version",
+  "service": "storage",
+  "category": "Version",
+  "description": "Change an existing version in storage.",
+  "method": "PATCH",
+  "path": "/storage/version/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_delete_version",
+  "service": "storage",
+  "category": "Version",
+  "description": "Remove a version from storage.",
+  "method": "DELETE",
+  "path": "/storage/version/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_search_version",
+  "service": "storage",
+  "category": "Version",
+  "description": "Search storage for a version by text or date.",
+  "method": "GET",
+  "path": "/storage/version",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_export_version",
+  "service": "storage",
+  "category": "Version",
+  "description": "Export version records from storage to a file.",
+  "method": "GET",
+  "path": "/storage/version",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_create_supplier",
+  "service": "inventory",
+  "category": "Supplier",
+  "description": "Create a new supplier in inventory.",
+  "method": "POST",
+  "path": "/inventory/supplier",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_list_supplier",
+  "service": "inventory",
+  "category": "Supplier",
+  "description": "List every supplier in inventory, newest first.",
+  "method": "GET",
+  "path": "/inventory/supplier",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_get_supplier",
+  "service": "inventory",
+  "category": "Supplier",
+  "description": "Show the details of one supplier in inventory.",
+  "method": "GET",
+  "path": "/inventory/supplier/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_update_supplier",
+  "service": "inventory",
+  "category": "Supplier",
+  "description": "Change an existing supplier in inventory.",
+  "method": "PATCH",
+  "path": "/inventory/supplier/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_delete_supplier",
+  "service": "inventory",
+  "category": "Supplier",
+  "description": "Remove a supplier from inventory.",
+  "method": "DELETE",
+  "path": "/inventory/supplier/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_search_supplier",
+  "service": "inventory",
+  "category": "Supplier",
+  "description": "Search inventory for a supplier by text or date.",
+  "method": "GET",
+  "path": "/inventory/supplier",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_export_supplier",
+  "service": "inventory",
+  "category": "Supplier",
+  "description": "Export supplier records from inventory to a file.",
+  "method": "GET",
+  "path": "/inventory/supplier",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_create_coupon",
+  "service": "marketing",
+  "category": "Coupon",
+  "description": "Create a new coupon in marketing.",
+  "method": "POST",
+  "path": "/marketing/coupon",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_list_coupon",
+  "service": "marketing",
+  "category": "Coupon",
+  "description": "List every coupon in marketing, newest first.",
+  "method": "GET",
+  "path": "/marketing/coupon",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_get_coupon",
+  "service": "marketing",
+  "category": "Coupon",
+  "description": "Show the details of one coupon in marketing.",
+  "method": "GET",
+  "path": "/marketing/coupon/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_update_coupon",
+  "service": "marketing",
+  "category": "Coupon",
+  "description": "Change an existing coupon in marketing.",
+  "method": "PATCH",
+  "path": "/marketing/coupon/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_delete_coupon",
+  "service": "marketing",
+  "category": "Coupon",
+  "description": "Remove a coupon from marketing.",
+  "method": "DELETE",
+  "path": "/marketing/coupon/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_search_coupon",
+  "service": "marketing",
+  "category": "Coupon",
+  "description": "Search marketing for a coupon by text or date.",
+  "method": "GET",
+  "path": "/marketing/coupon",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_export_coupon",
+  "service": "marketing",
+  "category": "Coupon",
+  "description": "Export coupon records from marketing to a file.",
+  "method": "GET",
+  "path": "/marketing/coupon",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_create_user_group",
+  "service": "messaging",
+  "category": "User group",
+  "description": "Create a new user group in messaging.",
+  "method": "POST",
+  "path": "/messaging/user_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_list_user_group",
+  "service": "messaging",
+  "category": "User group",
+  "description": "List every user group in messaging, newest first.",
+  "method": "GET",
+  "path": "/messaging/user_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_get_user_group",
+  "service": "messaging",
+  "category": "User group",
+  "description": "Show the details of one user group in messaging.",
+  "method": "GET",
+  "path": "/messaging/user_group/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_update_user_group",
+  "service": "messaging",
+  "category": "User group",
+  "description": "Change an existing user group in messaging.",
+  "method": "PATCH",
+  "path": "/messaging/user_group/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_delete_user_group",
+  "service": "messaging",
+  "category": "User group",
+  "description": "Remove a user group from messaging.",
+  "method": "DELETE",
+  "path": "/messaging/user_group/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_search_user_group",
+  "service": "messaging",
+  "category": "User group",
+  "description": "Search messaging for a user group by text or date.",
+  "method": "GET",
+  "path": "/messaging/user_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_export_user_group",
+  "service": "messaging",
+  "category": "User group",
+  "description": "Export user group records from messaging to a file.",
+  "method": "GET",
+  "path": "/messaging/user_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_create_payment",
+  "service": "accounting",
+  "category": "Payment",
+  "description": "Create a new payment in accounting.",
+  "method": "POST",
+  "path": "/accounting/payment",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_list_payment",
+  "service": "accounting",
+  "category": "Payment",
+  "description": "List every payment in accounting, newest first.",
+  "method": "GET",
+  "path": "/accounting/payment",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_get_payment",
+  "service": "accounting",
+  "category": "Payment",
+  "description": "Show the details of one payment in accounting.",
+  "method": "GET",
+  "path": "/accounting/payment/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_update_payment",
+  "service": "accounting",
+  "category": "Payment",
+  "description": "Change an existing payment in accounting.",
+  "method": "PATCH",
+  "path": "/accounting/payment/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_delete_payment",
+  "service": "accounting",
+  "category": "Payment",
+  "description": "Remove a payment from accounting.",
+  "method": "DELETE",
+  "path": "/accounting/payment/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_search_payment",
+  "service": "accounting",
+  "category": "Payment",
+  "description": "Search accounting for a payment by text or date.",
+  "method": "GET",
+  "path": "/accounting/payment",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_export_payment",
+  "service": "accounting",
+  "category": "Payment",
+  "description": "Export payment records from accounting to a file.",
+  "method": "GET",
+  "path": "/accounting/payment",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_create_note",
+  "service": "crm",
+  "category": "Note",
+  "description": "Create a new note in crm.",
+  "method": "POST",
+  "path": "/crm/note",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_list_note",
+  "service": "crm",
+  "category": "Note",
+  "description": "List every note in crm, newest first.",
+  "method": "GET",
+  "path": "/crm/note",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_get_note",
+  "service": "crm",
+  "category": "Note",
+  "description": "Show the details of one note in crm.",
+  "method": "GET",
+  "path": "/crm/note/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_update_note",
+  "service": "crm",
+  "category": "Note",
+  "description": "Change an existing note in crm.",
+  "method": "PATCH",
+  "path": "/crm/note/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_delete_note",
+  "service": "crm",
+  "category": "Note",
+  "description": "Remove a note from crm.",
+  "method": "DELETE",
+  "path": "/crm/note/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_search_note",
+  "service": "crm",
+  "category": "Note",
+  "description": "Search crm for a note by text or date.",
+  "method": "GET",
+  "path": "/crm/note",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_export_note",
+  "service": "crm",
+  "category": "Note",
+  "description": "Export note records from crm to a file.",
+  "method": "GET",
+  "path": "/crm/note",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_create_customer_message",
+  "service": "helpdesk",
+  "category": "Customer message",
+  "description": "Create a new customer message in helpdesk.",
+  "method": "POST",
+  "path": "/helpdesk/customer_message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_list_customer_message",
+  "service": "helpdesk",
+  "category": "Customer message",
+  "description": "List every customer message in helpdesk, newest first.",
+  "method": "GET",
+  "path": "/helpdesk/customer_message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_get_customer_message",
+  "service": "helpdesk",
+  "category": "Customer message",
+  "description": "Show the details of one customer message in helpdesk.",
+  "method": "GET",
+  "path": "/helpdesk/customer_message/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_update_customer_message",
+  "service": "helpdesk",
+  "category": "Customer message",
+  "description": "Change an existing customer message in helpdesk.",
+  "method": "PATCH",
+  "path": "/helpdesk/customer_message/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_delete_customer_message",
+  "service": "helpdesk",
+  "category": "Customer message",
+  "description": "Remove a customer message from helpdesk.",
+  "method": "DELETE",
+  "path": "/helpdesk/customer_message/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_search_customer_message",
+  "service": "helpdesk",
+  "category": "Customer message",
+  "description": "Search helpdesk for a customer message by text or date.",
+  "method": "GET",
+  "path": "/helpdesk/customer_message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_export_customer_message",
+  "service": "helpdesk",
+  "category": "Customer message",
+  "description": "Export customer message records from helpdesk to a file.",
+  "method": "GET",
+  "path": "/helpdesk/customer_message",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_create_schedule",
+  "service": "calendar",
+  "category": "Schedule",
+  "description": "Create a new schedule in calendar.",
+  "method": "POST",
+  "path": "/calendar/schedule",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_list_schedule",
+  "service": "calendar",
+  "category": "Schedule",
+  "description": "List every schedule in calendar, newest first.",
+  "method": "GET",
+  "path": "/calendar/schedule",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_get_schedule",
+  "service": "calendar",
+  "category": "Schedule",
+  "description": "Show the details of one schedule in calendar.",
+  "method": "GET",
+  "path": "/calendar/schedule/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_update_schedule",
+  "service": "calendar",
+  "category": "Schedule",
+  "description": "Change an existing schedule in calendar.",
+  "method": "PATCH",
+  "path": "/calendar/schedule/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_delete_schedule",
+  "service": "calendar",
+  "category": "Schedule",
+  "description": "Remove a schedule from calendar.",
+  "method": "DELETE",
+  "path": "/calendar/schedule/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_search_schedule",
+  "service": "calendar",
+  "category": "Schedule",
+  "description": "Search calendar for a schedule by text or date.",
+  "method": "GET",
+  "path": "/calendar/schedule",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_export_schedule",
+  "service": "calendar",
+  "category": "Schedule",
+  "description": "Export schedule records from calendar to a file.",
+  "method": "GET",
+  "path": "/calendar/schedule",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_create_candidate",
+  "service": "hr",
+  "category": "Candidate",
+  "description": "Create a new candidate in hr.",
+  "method": "POST",
+  "path": "/hr/candidate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_list_candidate",
+  "service": "hr",
+  "category": "Candidate",
+  "description": "List every candidate in hr, newest first.",
+  "method": "GET",
+  "path": "/hr/candidate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_get_candidate",
+  "service": "hr",
+  "category": "Candidate",
+  "description": "Show the details of one candidate in hr.",
+  "method": "GET",
+  "path": "/hr/candidate/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_update_candidate",
+  "service": "hr",
+  "category": "Candidate",
+  "description": "Change an existing candidate in hr.",
+  "method": "PATCH",
+  "path": "/hr/candidate/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_delete_candidate",
+  "service": "hr",
+  "category": "Candidate",
+  "description": "Remove a candidate from hr.",
+  "method": "DELETE",
+  "path": "/hr/candidate/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_search_candidate",
+  "service": "hr",
+  "category": "Candidate",
+  "description": "Search hr for a candidate by text or date.",
+  "method": "GET",
+  "path": "/hr/candidate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_export_candidate",
+  "service": "hr",
+  "category": "Candidate",
+  "description": "Export candidate records from hr to a file.",
+  "method": "GET",
+  "path": "/hr/candidate",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_create_backup",
+  "service": "storage",
+  "category": "Backup",
+  "description": "Create a new backup in storage.",
+  "method": "POST",
+  "path": "/storage/backup",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_list_backup",
+  "service": "storage",
+  "category": "Backup",
+  "description": "List every backup in storage, newest first.",
+  "method": "GET",
+  "path": "/storage/backup",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_get_backup",
+  "service": "storage",
+  "category": "Backup",
+  "description": "Show the details of one backup in storage.",
+  "method": "GET",
+  "path": "/storage/backup/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_update_backup",
+  "service": "storage",
+  "category": "Backup",
+  "description": "Change an existing backup in storage.",
+  "method": "PATCH",
+  "path": "/storage/backup/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_delete_backup",
+  "service": "storage",
+  "category": "Backup",
+  "description": "Remove a backup from storage.",
+  "method": "DELETE",
+  "path": "/storage/backup/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_search_backup",
+  "service": "storage",
+  "category": "Backup",
+  "description": "Search storage for a backup by text or date.",
+  "method": "GET",
+  "path": "/storage/backup",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_export_backup",
+  "service": "storage",
+  "category": "Backup",
+  "description": "Export backup records from storage to a file.",
+  "method": "GET",
+  "path": "/storage/backup",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_create_purchase_order",
+  "service": "inventory",
+  "category": "Purchase order",
+  "description": "Create a new purchase order in inventory.",
+  "method": "POST",
+  "path": "/inventory/purchase_order",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_list_purchase_order",
+  "service": "inventory",
+  "category": "Purchase order",
+  "description": "List every purchase order in inventory, newest first.",
+  "method": "GET",
+  "path": "/inventory/purchase_order",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_get_purchase_order",
+  "service": "inventory",
+  "category": "Purchase order",
+  "description": "Show the details of one purchase order in inventory.",
+  "method": "GET",
+  "path": "/inventory/purchase_order/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_update_purchase_order",
+  "service": "inventory",
+  "category": "Purchase order",
+  "description": "Change an existing purchase order in inventory.",
+  "method": "PATCH",
+  "path": "/inventory/purchase_order/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_delete_purchase_order",
+  "service": "inventory",
+  "category": "Purchase order",
+  "description": "Remove a purchase order from inventory.",
+  "method": "DELETE",
+  "path": "/inventory/purchase_order/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_search_purchase_order",
+  "service": "inventory",
+  "category": "Purchase order",
+  "description": "Search inventory for a purchase order by text or date.",
+  "method": "GET",
+  "path": "/inventory/purchase_order",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_export_purchase_order",
+  "service": "inventory",
+  "category": "Purchase order",
+  "description": "Export purchase order records from inventory to a file.",
+  "method": "GET",
+  "path": "/inventory/purchase_order",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_create_landing_page",
+  "service": "marketing",
+  "category": "Landing page",
+  "description": "Create a new landing page in marketing.",
+  "method": "POST",
+  "path": "/marketing/landing_page",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_list_landing_page",
+  "service": "marketing",
+  "category": "Landing page",
+  "description": "List every landing page in marketing, newest first.",
+  "method": "GET",
+  "path": "/marketing/landing_page",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_get_landing_page",
+  "service": "marketing",
+  "category": "Landing page",
+  "description": "Show the details of one landing page in marketing.",
+  "method": "GET",
+  "path": "/marketing/landing_page/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_update_landing_page",
+  "service": "marketing",
+  "category": "Landing page",
+  "description": "Change an existing landing page in marketing.",
+  "method": "PATCH",
+  "path": "/marketing/landing_page/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_delete_landing_page",
+  "service": "marketing",
+  "category": "Landing page",
+  "description": "Remove a landing page from marketing.",
+  "method": "DELETE",
+  "path": "/marketing/landing_page/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_search_landing_page",
+  "service": "marketing",
+  "category": "Landing page",
+  "description": "Search marketing for a landing page by text or date.",
+  "method": "GET",
+  "path": "/marketing/landing_page",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_export_landing_page",
+  "service": "marketing",
+  "category": "Landing page",
+  "description": "Export landing page records from marketing to a file.",
+  "method": "GET",
+  "path": "/marketing/landing_page",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_create_notification",
+  "service": "messaging",
+  "category": "Notification",
+  "description": "Create a new notification in messaging.",
+  "method": "POST",
+  "path": "/messaging/notification",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_list_notification",
+  "service": "messaging",
+  "category": "Notification",
+  "description": "List every notification in messaging, newest first.",
+  "method": "GET",
+  "path": "/messaging/notification",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_get_notification",
+  "service": "messaging",
+  "category": "Notification",
+  "description": "Show the details of one notification in messaging.",
+  "method": "GET",
+  "path": "/messaging/notification/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_update_notification",
+  "service": "messaging",
+  "category": "Notification",
+  "description": "Change an existing notification in messaging.",
+  "method": "PATCH",
+  "path": "/messaging/notification/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_delete_notification",
+  "service": "messaging",
+  "category": "Notification",
+  "description": "Remove a notification from messaging.",
+  "method": "DELETE",
+  "path": "/messaging/notification/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_search_notification",
+  "service": "messaging",
+  "category": "Notification",
+  "description": "Search messaging for a notification by text or date.",
+  "method": "GET",
+  "path": "/messaging/notification",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_export_notification",
+  "service": "messaging",
+  "category": "Notification",
+  "description": "Export notification records from messaging to a file.",
+  "method": "GET",
+  "path": "/messaging/notification",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_create_account",
+  "service": "accounting",
+  "category": "Account",
+  "description": "Create a new account in accounting.",
+  "method": "POST",
+  "path": "/accounting/account",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_list_account",
+  "service": "accounting",
+  "category": "Account",
+  "description": "List every account in accounting, newest first.",
+  "method": "GET",
+  "path": "/accounting/account",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_get_account",
+  "service": "accounting",
+  "category": "Account",
+  "description": "Show the details of one account in accounting.",
+  "method": "GET",
+  "path": "/accounting/account/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_update_account",
+  "service": "accounting",
+  "category": "Account",
+  "description": "Change an existing account in accounting.",
+  "method": "PATCH",
+  "path": "/accounting/account/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_delete_account",
+  "service": "accounting",
+  "category": "Account",
+  "description": "Remove a account from accounting.",
+  "method": "DELETE",
+  "path": "/accounting/account/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_search_account",
+  "service": "accounting",
+  "category": "Account",
+  "description": "Search accounting for a account by text or date.",
+  "method": "GET",
+  "path": "/accounting/account",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_export_account",
+  "service": "accounting",
+  "category": "Account",
+  "description": "Export account records from accounting to a file.",
+  "method": "GET",
+  "path": "/accounting/account",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_create_pipeline",
+  "service": "crm",
+  "category": "Pipeline",
+  "description": "Create a new pipeline in crm.",
+  "method": "POST",
+  "path": "/crm/pipeline",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_list_pipeline",
+  "service": "crm",
+  "category": "Pipeline",
+  "description": "List every pipeline in crm, newest first.",
+  "method": "GET",
+  "path": "/crm/pipeline",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_get_pipeline",
+  "service": "crm",
+  "category": "Pipeline",
+  "description": "Show the details of one pipeline in crm.",
+  "method": "GET",
+  "path": "/crm/pipeline/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_update_pipeline",
+  "service": "crm",
+  "category": "Pipeline",
+  "description": "Change an existing pipeline in crm.",
+  "method": "PATCH",
+  "path": "/crm/pipeline/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_delete_pipeline",
+  "service": "crm",
+  "category": "Pipeline",
+  "description": "Remove a pipeline from crm.",
+  "method": "DELETE",
+  "path": "/crm/pipeline/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "crm_search_pipeline",
+  "service": "crm",
+  "category": "Pipeline",
+  "description": "Search crm for a pipeline by text or date.",
+  "method": "GET",
+  "path": "/crm/pipeline",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_export_pipeline",
+  "service": "crm",
+  "category": "Pipeline",
+  "description": "Export pipeline records from crm to a file.",
+  "method": "GET",
+  "path": "/crm/pipeline",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_create_survey",
+  "service": "helpdesk",
+  "category": "Survey",
+  "description": "Create a new survey in helpdesk.",
+  "method": "POST",
+  "path": "/helpdesk/survey",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_list_survey",
+  "service": "helpdesk",
+  "category": "Survey",
+  "description": "List every survey in helpdesk, newest first.",
+  "method": "GET",
+  "path": "/helpdesk/survey",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_get_survey",
+  "service": "helpdesk",
+  "category": "Survey",
+  "description": "Show the details of one survey in helpdesk.",
+  "method": "GET",
+  "path": "/helpdesk/survey/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_update_survey",
+  "service": "helpdesk",
+  "category": "Survey",
+  "description": "Change an existing survey in helpdesk.",
+  "method": "PATCH",
+  "path": "/helpdesk/survey/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_delete_survey",
+  "service": "helpdesk",
+  "category": "Survey",
+  "description": "Remove a survey from helpdesk.",
+  "method": "DELETE",
+  "path": "/helpdesk/survey/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "helpdesk_search_survey",
+  "service": "helpdesk",
+  "category": "Survey",
+  "description": "Search helpdesk for a survey by text or date.",
+  "method": "GET",
+  "path": "/helpdesk/survey",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "helpdesk_export_survey",
+  "service": "helpdesk",
+  "category": "Survey",
+  "description": "Export survey records from helpdesk to a file.",
+  "method": "GET",
+  "path": "/helpdesk/survey",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_create_holiday",
+  "service": "calendar",
+  "category": "Holiday",
+  "description": "Create a new holiday in calendar.",
+  "method": "POST",
+  "path": "/calendar/holiday",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_list_holiday",
+  "service": "calendar",
+  "category": "Holiday",
+  "description": "List every holiday in calendar, newest first.",
+  "method": "GET",
+  "path": "/calendar/holiday",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_get_holiday",
+  "service": "calendar",
+  "category": "Holiday",
+  "description": "Show the details of one holiday in calendar.",
+  "method": "GET",
+  "path": "/calendar/holiday/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_update_holiday",
+  "service": "calendar",
+  "category": "Holiday",
+  "description": "Change an existing holiday in calendar.",
+  "method": "PATCH",
+  "path": "/calendar/holiday/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_delete_holiday",
+  "service": "calendar",
+  "category": "Holiday",
+  "description": "Remove a holiday from calendar.",
+  "method": "DELETE",
+  "path": "/calendar/holiday/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "calendar_search_holiday",
+  "service": "calendar",
+  "category": "Holiday",
+  "description": "Search calendar for a holiday by text or date.",
+  "method": "GET",
+  "path": "/calendar/holiday",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "calendar_export_holiday",
+  "service": "calendar",
+  "category": "Holiday",
+  "description": "Export holiday records from calendar to a file.",
+  "method": "GET",
+  "path": "/calendar/holiday",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_create_timesheet",
+  "service": "hr",
+  "category": "Timesheet",
+  "description": "Create a new timesheet in hr.",
+  "method": "POST",
+  "path": "/hr/timesheet",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_list_timesheet",
+  "service": "hr",
+  "category": "Timesheet",
+  "description": "List every timesheet in hr, newest first.",
+  "method": "GET",
+  "path": "/hr/timesheet",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_get_timesheet",
+  "service": "hr",
+  "category": "Timesheet",
+  "description": "Show the details of one timesheet in hr.",
+  "method": "GET",
+  "path": "/hr/timesheet/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_update_timesheet",
+  "service": "hr",
+  "category": "Timesheet",
+  "description": "Change an existing timesheet in hr.",
+  "method": "PATCH",
+  "path": "/hr/timesheet/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_delete_timesheet",
+  "service": "hr",
+  "category": "Timesheet",
+  "description": "Remove a timesheet from hr.",
+  "method": "DELETE",
+  "path": "/hr/timesheet/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "hr_search_timesheet",
+  "service": "hr",
+  "category": "Timesheet",
+  "description": "Search hr for a timesheet by text or date.",
+  "method": "GET",
+  "path": "/hr/timesheet",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "hr_export_timesheet",
+  "service": "hr",
+  "category": "Timesheet",
+  "description": "Export timesheet records from hr to a file.",
+  "method": "GET",
+  "path": "/hr/timesheet",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_create_bucket",
+  "service": "storage",
+  "category": "Bucket",
+  "description": "Create a new bucket in storage.",
+  "method": "POST",
+  "path": "/storage/bucket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_list_bucket",
+  "service": "storage",
+  "category": "Bucket",
+  "description": "List every bucket in storage, newest first.",
+  "method": "GET",
+  "path": "/storage/bucket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_get_bucket",
+  "service": "storage",
+  "category": "Bucket",
+  "description": "Show the details of one bucket in storage.",
+  "method": "GET",
+  "path": "/storage/bucket/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_update_bucket",
+  "service": "storage",
+  "category": "Bucket",
+  "description": "Change an existing bucket in storage.",
+  "method": "PATCH",
+  "path": "/storage/bucket/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_delete_bucket",
+  "service": "storage",
+  "category": "Bucket",
+  "description": "Remove a bucket from storage.",
+  "method": "DELETE",
+  "path": "/storage/bucket/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "storage_search_bucket",
+  "service": "storage",
+  "category": "Bucket",
+  "description": "Search storage for a bucket by text or date.",
+  "method": "GET",
+  "path": "/storage/bucket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "storage_export_bucket",
+  "service": "storage",
+  "category": "Bucket",
+  "description": "Export bucket records from storage to a file.",
+  "method": "GET",
+  "path": "/storage/bucket",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_create_return_item",
+  "service": "inventory",
+  "category": "Return item",
+  "description": "Create a new return item in inventory.",
+  "method": "POST",
+  "path": "/inventory/return_item",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_list_return_item",
+  "service": "inventory",
+  "category": "Return item",
+  "description": "List every return item in inventory, newest first.",
+  "method": "GET",
+  "path": "/inventory/return_item",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_get_return_item",
+  "service": "inventory",
+  "category": "Return item",
+  "description": "Show the details of one return item in inventory.",
+  "method": "GET",
+  "path": "/inventory/return_item/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_update_return_item",
+  "service": "inventory",
+  "category": "Return item",
+  "description": "Change an existing return item in inventory.",
+  "method": "PATCH",
+  "path": "/inventory/return_item/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_delete_return_item",
+  "service": "inventory",
+  "category": "Return item",
+  "description": "Remove a return item from inventory.",
+  "method": "DELETE",
+  "path": "/inventory/return_item/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "inventory_search_return_item",
+  "service": "inventory",
+  "category": "Return item",
+  "description": "Search inventory for a return item by text or date.",
+  "method": "GET",
+  "path": "/inventory/return_item",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "inventory_export_return_item",
+  "service": "inventory",
+  "category": "Return item",
+  "description": "Export return item records from inventory to a file.",
+  "method": "GET",
+  "path": "/inventory/return_item",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_create_ad_group",
+  "service": "marketing",
+  "category": "Ad group",
+  "description": "Create a new ad group in marketing.",
+  "method": "POST",
+  "path": "/marketing/ad_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_list_ad_group",
+  "service": "marketing",
+  "category": "Ad group",
+  "description": "List every ad group in marketing, newest first.",
+  "method": "GET",
+  "path": "/marketing/ad_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_get_ad_group",
+  "service": "marketing",
+  "category": "Ad group",
+  "description": "Show the details of one ad group in marketing.",
+  "method": "GET",
+  "path": "/marketing/ad_group/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_update_ad_group",
+  "service": "marketing",
+  "category": "Ad group",
+  "description": "Change an existing ad group in marketing.",
+  "method": "PATCH",
+  "path": "/marketing/ad_group/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_delete_ad_group",
+  "service": "marketing",
+  "category": "Ad group",
+  "description": "Remove a ad group from marketing.",
+  "method": "DELETE",
+  "path": "/marketing/ad_group/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "marketing_search_ad_group",
+  "service": "marketing",
+  "category": "Ad group",
+  "description": "Search marketing for a ad group by text or date.",
+  "method": "GET",
+  "path": "/marketing/ad_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "marketing_export_ad_group",
+  "service": "marketing",
+  "category": "Ad group",
+  "description": "Export ad group records from marketing to a file.",
+  "method": "GET",
+  "path": "/marketing/ad_group",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_create_webhook",
+  "service": "messaging",
+  "category": "Webhook",
+  "description": "Create a new webhook in messaging.",
+  "method": "POST",
+  "path": "/messaging/webhook",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_list_webhook",
+  "service": "messaging",
+  "category": "Webhook",
+  "description": "List every webhook in messaging, newest first.",
+  "method": "GET",
+  "path": "/messaging/webhook",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_get_webhook",
+  "service": "messaging",
+  "category": "Webhook",
+  "description": "Show the details of one webhook in messaging.",
+  "method": "GET",
+  "path": "/messaging/webhook/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_update_webhook",
+  "service": "messaging",
+  "category": "Webhook",
+  "description": "Change an existing webhook in messaging.",
+  "method": "PATCH",
+  "path": "/messaging/webhook/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_delete_webhook",
+  "service": "messaging",
+  "category": "Webhook",
+  "description": "Remove a webhook from messaging.",
+  "method": "DELETE",
+  "path": "/messaging/webhook/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "messaging_search_webhook",
+  "service": "messaging",
+  "category": "Webhook",
+  "description": "Search messaging for a webhook by text or date.",
+  "method": "GET",
+  "path": "/messaging/webhook",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "messaging_export_webhook",
+  "service": "messaging",
+  "category": "Webhook",
+  "description": "Export webhook records from messaging to a file.",
+  "method": "GET",
+  "path": "/messaging/webhook",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_create_tax_report",
+  "service": "accounting",
+  "category": "Tax report",
+  "description": "Create a new tax report in accounting.",
+  "method": "POST",
+  "path": "/accounting/tax_report",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_list_tax_report",
+  "service": "accounting",
+  "category": "Tax report",
+  "description": "List every tax report in accounting, newest first.",
+  "method": "GET",
+  "path": "/accounting/tax_report",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_get_tax_report",
+  "service": "accounting",
+  "category": "Tax report",
+  "description": "Show the details of one tax report in accounting.",
+  "method": "GET",
+  "path": "/accounting/tax_report/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_update_tax_report",
+  "service": "accounting",
+  "category": "Tax report",
+  "description": "Change an existing tax report in accounting.",
+  "method": "PATCH",
+  "path": "/accounting/tax_report/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_delete_tax_report",
+  "service": "accounting",
+  "category": "Tax report",
+  "description": "Remove a tax report from accounting.",
+  "method": "DELETE",
+  "path": "/accounting/tax_report/{id}",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Record ID",
+     "must_come_from": "chat"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "needs_approval": true
+ },
+ {
+  "name": "accounting_search_tax_report",
+  "service": "accounting",
+  "category": "Tax report",
+  "description": "Search accounting for a tax report by text or date.",
+  "method": "GET",
+  "path": "/accounting/tax_report",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "accounting_export_tax_report",
+  "service": "accounting",
+  "category": "Tax report",
+  "description": "Export tax report records from accounting to a file.",
+  "method": "GET",
+  "path": "/accounting/tax_report",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": false
+ },
+ {
+  "name": "crm_create_activity",
+  "service": "crm",
+  "category": "Activity",
+  "description": "Create a new activity in crm.",
+  "method": "POST",
+  "path": "/crm/activity",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Text to use"
+    }
+   },
+   "required": []
+  },
+  "needs_approval": true
+ }
+]
